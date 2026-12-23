@@ -13,10 +13,10 @@ Pass `--check` in CI to verify committed SVGs match the generator output byte-fo
 from __future__ import annotations
 
 import argparse
-from html import escape
 import json
-from pathlib import Path
 import sys
+from html import escape
+from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:

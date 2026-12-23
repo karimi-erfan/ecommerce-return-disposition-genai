@@ -15,11 +15,11 @@ import argparse
 import csv
 import json
 import os
-from pathlib import Path
 import time
-from typing import Dict, List, Optional
 import urllib.error
 import urllib.request
+from pathlib import Path
+from typing import Dict, List, Optional
 
 from .reliability_stats import LABELS, cohens_kappa
 

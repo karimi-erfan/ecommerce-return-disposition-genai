@@ -8,7 +8,7 @@ sensitivity schedule (Table 4.12), and the cost-ratio schedule (Table 4.11).
 
 from __future__ import annotations
 
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import ROUND_HALF_UP, Decimal
 from typing import Dict, List, Sequence
 
 OPTORO_RETURN_PROCESSING_SHARE: float = 0.265

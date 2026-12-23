@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import subprocess
 import sys
 import unittest
+from pathlib import Path
 
 from src.genai_classifier import load_system_prompt, parse_classifier_json
 from src.legacy_nlp_baseline import KEYWORD_VARIANTS, classify_legacy_nlp
