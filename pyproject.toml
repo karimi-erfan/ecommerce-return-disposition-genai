@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "return-disposition-genai"
+version = "1.1.0"
+description = "Replication package for Karimi (2026) MSc thesis on zero-shot GenAI for e-commerce return disposition."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Erfan Karimi", email = "erfank13777@gmail.com" },
+]
+keywords = [
+  "generative-ai",
+  "reverse-logistics",
+  "text-classification",
+  "business-analytics",
+  "human-in-the-loop",
+  "cost-sensitive-learning",
+  "replication-package",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.optional-dependencies]
+scientific = ["numpy>=1.26", "scipy>=1.11"]
+dev = ["ruff>=0.6"]
+
+[project.urls]
+Repository = "https://github.com/karimi-erfan/ecommerce-return-disposition-genai"
+"Bug Tracker" = "https://github.com/karimi-erfan/ecommerce-return-disposition-genai/issues"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.ruff]
+line-length = 105
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]

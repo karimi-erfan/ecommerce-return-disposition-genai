@@ -27,6 +27,18 @@ except ImportError:  # pragma: no cover - fallback path
     _scipy_fisher_exact = None
 
 LABELS: List[str] = ["Resellable", "Minor Damage", "Severe Damage"]
+_LABEL_TO_IDX: Dict[str, int] = {label: idx for idx, label in enumerate(LABELS)}
+_N_LABELS: int = len(LABELS)
+
+
+def _validate_confusion_matrix(matrix: Sequence[Sequence[int]]) -> None:
+    """Validate that a confusion matrix has shape 3x3 and non-negative integer counts."""
+    if len(matrix) != _N_LABELS or any(len(row) != _N_LABELS for row in matrix):
+        raise ValueError(f"Confusion matrix must have shape {_N_LABELS}x{_N_LABELS}.")
+    for row in matrix:
+        for count in row:
+            if int(count) != count or count < 0:
+                raise ValueError("Confusion matrix counts must be non-negative integers.")
 
 
 def cohens_kappa(labels_a: Sequence[str], labels_b: Sequence[str]) -> float:
@@ -44,6 +56,23 @@ def cohens_kappa(labels_a: Sequence[str], labels_b: Sequence[str]) -> float:
         (counts_a.get(label, 0) / n) * (counts_b.get(label, 0) / n)
         for label in LABELS
     )
+    return (observed - expected) / (1.0 - expected) if expected != 1.0 else float("nan")
+
+
+def _kappa_from_counts_matrix(counts: Sequence[float], n: int) -> float:
+    """Compute Cohen's kappa from a flattened 3x3 joint count array."""
+    row_totals = [
+        counts[0] + counts[1] + counts[2],
+        counts[3] + counts[4] + counts[5],
+        counts[6] + counts[7] + counts[8],
+    ]
+    col_totals = [
+        counts[0] + counts[3] + counts[6],
+        counts[1] + counts[4] + counts[7],
+        counts[2] + counts[5] + counts[8],
+    ]
+    observed = (counts[0] + counts[4] + counts[8]) / n
+    expected = sum((row_totals[i] / n) * (col_totals[i] / n) for i in range(_N_LABELS))
     return (observed - expected) / (1.0 - expected) if expected != 1.0 else float("nan")
 
 
@@ -70,28 +99,33 @@ def bootstrap_kappa_ci(
 ) -> Tuple[float, float, float]:
     """95% percentile bootstrap confidence interval for Cohen's kappa (Appendix C)."""
     n = len(labels_a)
+    if n == 0 or len(labels_b) != n:
+        raise ValueError("Label sequences must be non-empty and equal length.")
     point = cohens_kappa(labels_a, labels_b)
-    boots: List[float] = []
 
     if _np is not None:
         rng = _np.random.default_rng(seed)
-        idx = _np.arange(n)
-        for _ in range(n_boot):
-            sample = rng.choice(idx, size=n, replace=True)
-            a_s = [labels_a[int(i)] for i in sample]
-            b_s = [labels_b[int(i)] for i in sample]
-            boots.append(cohens_kappa(a_s, b_s))
+        arr_a = _np.array([_LABEL_TO_IDX[label] for label in labels_a], dtype=_np.int64)
+        arr_b = _np.array([_LABEL_TO_IDX[label] for label in labels_b], dtype=_np.int64)
+        pair_codes = arr_a * _N_LABELS + arr_b
+        boots = _np.empty(n_boot, dtype=_np.float64)
+        for i in range(n_boot):
+            sample_idx = rng.integers(0, n, size=n)
+            counts = _np.bincount(pair_codes[sample_idx], minlength=_N_LABELS * _N_LABELS)
+            boots[i] = _kappa_from_counts_matrix(counts, n)
         lower, upper = _np.percentile(boots, [2.5, 97.5])
         return float(point), float(lower), float(upper)
 
+    pair_idx = [_LABEL_TO_IDX[a] * _N_LABELS + _LABEL_TO_IDX[b] for a, b in zip(labels_a, labels_b)]
     py_rng = random.Random(seed)
+    py_boots: List[float] = []
     for _ in range(n_boot):
-        sample = [py_rng.randrange(n) for _ in range(n)]
-        a_s = [labels_a[i] for i in sample]
-        b_s = [labels_b[i] for i in sample]
-        boots.append(cohens_kappa(a_s, b_s))
-    boots.sort()
-    return point, _percentile(boots, 2.5), _percentile(boots, 97.5)
+        counts_py = [0] * (_N_LABELS * _N_LABELS)
+        for _ in range(n):
+            counts_py[pair_idx[py_rng.randrange(n)]] += 1
+        py_boots.append(_kappa_from_counts_matrix(counts_py, n))
+    py_boots.sort()
+    return point, _percentile(py_boots, 2.5), _percentile(py_boots, 97.5)
 
 
 def mcnemar_test(
@@ -112,12 +146,31 @@ def mcnemar_test(
 
 def mcnemar_from_counts(b: int, c: int) -> Tuple[float, float, int, int]:
     """Continuity-corrected McNemar chi-square and exact chi-square(df=1) p-value."""
+    if b < 0 or c < 0:
+        raise ValueError("Discordant counts must be non-negative.")
     if b + c == 0:
         return 0.0, 1.0, b, c
     chi2 = (abs(b - c) - 1) ** 2 / (b + c)
     # For df=1, P(Chi2 >= x) = erfc(sqrt(x / 2))
     p_value = math.erfc(math.sqrt(chi2 / 2.0))
     return chi2, p_value, b, c
+
+
+def exact_paired_binomial_test(b: int, c: int) -> float:
+    """
+    Two-sided exact paired sign/binomial test on discordant counts (Section 3.6).
+
+    For the 36 damaged reviews where GenAI missed 0 and Legacy NLP missed 18
+    (b = 18, c = 0), returns 2 * (0.5 ** 18) = 7.63e-06.
+    """
+    if b < 0 or c < 0:
+        raise ValueError("Discordant counts must be non-negative.")
+    n = b + c
+    if n == 0:
+        return 1.0
+    tail_k = min(b, c)
+    one_sided = sum(math.comb(n, k) for k in range(0, tail_k + 1)) / (2 ** n)
+    return min(1.0, 2.0 * one_sided)
 
 
 def bootstrap_pdv_cost_gap(
@@ -147,6 +200,8 @@ def bootstrap_pdv_cost_gap(
         return n_missed * floor_cost
 
     n = len(review_ids)
+    if n == 0:
+        raise ValueError("review_ids must not be empty.")
     diffs: List[float] = []
 
     if _np is not None:
@@ -176,6 +231,8 @@ def fisher_missed_damage_test(
     """
     Two-sided Fisher's exact test on missed-damage counts (Appendix C, Section 4.4).
     """
+    if not (0 <= genai_missed <= genai_total) or not (0 <= nlp_missed <= nlp_total):
+        raise ValueError("Missed counts must lie between 0 and their respective totals.")
     a = genai_missed
     b = genai_total - genai_missed
     c = nlp_missed
@@ -199,7 +256,9 @@ def fisher_missed_damage_test(
     p_val = sum(
         p for x in range(lo, hi + 1) if (p := hypergeom_prob(x)) <= p_obs * (1.0 + 1e-12)
     )
-    odds_ratio = 0.0 if (b * c == 0 and a * d == 0) else ((a * d) / (b * c) if b * c != 0 else float("inf"))
+    odds_ratio = (
+        0.0 if (b * c == 0 and a * d == 0) else ((a * d) / (b * c) if b * c != 0 else float("inf"))
+    )
     return odds_ratio, min(1.0, p_val)
 
 
@@ -271,6 +330,7 @@ def clopper_pearson_ci(k: int, n: int, alpha: float = 0.05) -> Tuple[float, floa
 
 def expand_confusion_matrix(matrix: Sequence[Sequence[int]]) -> Tuple[List[str], List[str]]:
     """Expand a 3x3 confusion matrix (rows = consensus, cols = predicted) into paired label lists."""
+    _validate_confusion_matrix(matrix)
     y_true: List[str] = []
     y_pred: List[str] = []
     for r_idx, row in enumerate(matrix):
@@ -285,6 +345,7 @@ def screening_metrics_from_matrix(matrix: Sequence[Sequence[int]]) -> Dict[str, 
     Compute Table 4.10 binary screening metrics when Minor/Severe predictions
     are routed to human inspection and Resellable predictions are fast-tracked.
     """
+    _validate_confusion_matrix(matrix)
     resellable_true_resellable_pred = matrix[0][0]
     false_alarms = matrix[0][1] + matrix[0][2]
     total_resellable = sum(matrix[0])
@@ -297,14 +358,21 @@ def screening_metrics_from_matrix(matrix: Sequence[Sequence[int]]) -> Dict[str, 
     total_flagged = false_alarms + true_damaged_flagged
     total_pred_resellable = resellable_true_resellable_pred + missed_damage
 
+    if total_resellable == 0 or total_damaged == 0:
+        raise ValueError("Both Resellable and Damaged ground-truth totals must be > 0.")
+
     return {
         "sensitivity": true_damaged_flagged / total_damaged,
         "specificity": resellable_true_resellable_pred / total_resellable,
         "missed_damage_rate": missed_damage / total_damaged,
         "false_alarm_rate": false_alarms / total_resellable,
-        "damaged_share_in_pred_resellable": missed_damage / total_pred_resellable,
+        "damaged_share_in_pred_resellable": (
+            missed_damage / total_pred_resellable if total_pred_resellable else 0.0
+        ),
         "flagged_share": total_flagged / total_n,
-        "ppv_damaged_among_flagged": true_damaged_flagged / total_flagged,
+        "ppv_damaged_among_flagged": (
+            true_damaged_flagged / total_flagged if total_flagged else 0.0
+        ),
         "missed_damage_count": float(missed_damage),
         "false_alarm_count": float(false_alarms),
         "flagged_count": float(total_flagged),

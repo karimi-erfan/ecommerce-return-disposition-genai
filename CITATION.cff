@@ -7,7 +7,7 @@ authors:
     given-names: "Erfan"
     affiliation: "University of Rome Tor Vergata, School of Economics"
 date-released: "2026-10-27"
-version: "1.0.0"
+version: "1.1.0"
 repository-code: "https://github.com/karimi-erfan/ecommerce-return-disposition-genai"
 license: "MIT"
 keywords:

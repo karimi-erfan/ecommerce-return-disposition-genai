@@ -3,44 +3,107 @@
 Reproduce the empirical reliability, exact confidence interval, screening,
 and Predictive Disposition Value (PDV) tables reported in Chapter 4 of Karimi (2026).
 
-If `data/annotations_340.csv` is present, recomputes row-level metrics directly
-from the 340 paired annotations; otherwise verifies every Chapter 4 statistic
-from the published contingency tables in `data/verified_thesis_tables.json` and
-demonstrates the Appendix D keyword baseline on `data/appendix_b_sample.csv`.
+If `data/annotations_340.csv` (or `--annotations <path>`) is present, recomputes
+row-level metrics directly from the paired annotations and evaluates Legacy NLP
+variants A-E against human consensus. Otherwise verifies every Chapter 4 statistic
+from `data/verified_thesis_tables.json` and demonstrates the Appendix D baseline
+on `data/appendix_b_sample.csv`.
 """
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 from pathlib import Path
 import sys
+from typing import List
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from src.legacy_nlp_baseline import classify_legacy_nlp
+from src.legacy_nlp_baseline import (
+    KEYWORD_VARIANTS,
+    classify_batch_legacy_nlp,
+    classify_legacy_nlp,
+)
 from src.pdv_model import (
     compute_pdv_sensitivity,
     compute_weighted_error_costs,
     illustrative_unnecessary_disposal_co2,
+    round_half_up,
 )
 from src.reliability_stats import (
     bootstrap_kappa_ci,
     clopper_pearson_ci,
     cohens_kappa,
+    exact_paired_binomial_test,
     expand_confusion_matrix,
     fisher_missed_damage_test,
     mcnemar_from_counts,
+    mcnemar_test,
     screening_metrics_from_matrix,
 )
 
+DEFAULT_ANNOTATIONS_CSV = REPO_ROOT / "data" / "annotations_340.csv"
+TABLES_JSON = REPO_ROOT / "data" / "verified_thesis_tables.json"
+SAMPLE_CSV = REPO_ROOT / "data" / "appendix_b_sample.csv"
 
-def main() -> None:
-    tables_path = REPO_ROOT / "data" / "verified_thesis_tables.json"
-    sample_path = REPO_ROOT / "data" / "appendix_b_sample.csv"
-    data = json.loads(tables_path.read_text(encoding="utf-8"))
+
+def _raw_agreement_pct(labels_a: List[str], labels_b: List[str]) -> float:
+    return (sum(1 for a, b in zip(labels_a, labels_b) if a == b) / len(labels_a)) * 100.0
+
+
+def _recompute_from_annotations(annotations_path: Path) -> None:
+    """Full row-level recomputation when annotations_340.csv is supplied."""
+    with annotations_path.open("r", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+
+    required = {"coder_1", "coder_2", "final_consensus", "genai_run1", "review_text"}
+    missing = required - set(rows[0].keys() if rows else ())
+    if missing:
+        raise ValueError(f"{annotations_path.name} missing required columns: {sorted(missing)}")
+
+    coder_1 = [r["coder_1"] for r in rows]
+    coder_2 = [r["coder_2"] for r in rows]
+    consensus = [r["final_consensus"] for r in rows]
+    genai_r1 = [r["genai_run1"] for r in rows]
+    reviews = [r["review_text"] for r in rows]
+    nlp_a = classify_batch_legacy_nlp(reviews, variant="A_original")
+
+    print(f"=== Row-Level Recomputation from {annotations_path.name} (N = {len(rows)}) ===")
+    for label, a, b in [
+        ("Coder 1 vs. Coder 2", coder_1, coder_2),
+        ("GenAI (Run 1) vs. Consensus", genai_r1, consensus),
+        ("GenAI (Run 1) vs. Coder 1", genai_r1, coder_1),
+        ("GenAI (Run 1) vs. Coder 2", genai_r1, coder_2),
+        ("Legacy NLP (A) vs. Consensus", nlp_a, consensus),
+    ]:
+        k, lo, hi = bootstrap_kappa_ci(a, b, n_boot=2000, seed=42)
+        print(f"{label:<30}: raw = {_raw_agreement_pct(a, b):6.2f}% | kappa = {k:.2f} [{lo:.2f}, {hi:.2f}]")
+
+    if "genai_run2" in rows[0]:
+        genai_r2 = [r["genai_run2"] for r in rows]
+        print(
+            f"{'GenAI Run 1 vs. Run 2':<30}: raw = {_raw_agreement_pct(genai_r1, genai_r2):6.2f}% | "
+            f"kappa = {cohens_kappa(genai_r1, genai_r2):.2f}"
+        )
+
+    correct_g = [g == h for g, h in zip(genai_r1, consensus)]
+    correct_n = [n == h for n, h in zip(nlp_a, consensus)]
+    chi2, p_mc, b, c = mcnemar_test(correct_g, correct_n)
+    print(f"\nMcNemar (GenAI vs. Legacy NLP): b={b}, c={c} -> chi2={round_half_up(chi2, 2):.2f}, p={p_mc:.3f}")
+
+    print("\nLegacy NLP Sensitivity Variants (Table 4.5):")
+    for variant in KEYWORD_VARIANTS:
+        preds = classify_batch_legacy_nlp(reviews, variant=variant)
+        print(f"  {variant:<24}: raw = {_raw_agreement_pct(preds, consensus):6.2f}% | kappa = {cohens_kappa(preds, consensus):.2f}")
+
+
+def _verify_from_published_tables() -> None:
+    """Verify every Chapter 4 statistic from verified_thesis_tables.json."""
+    data = json.loads(TABLES_JSON.read_text(encoding="utf-8"))
 
     genai_mat = data["table_4_2_genai_confusion_matrix"]["matrix"]
     nlp_mat = data["table_4_4_nlp_confusion_matrix"]["matrix"]
@@ -51,17 +114,19 @@ def main() -> None:
     kappa_g, lo_g, hi_g = bootstrap_kappa_ci(y_true_g, y_pred_g, n_boot=2000, seed=42)
     kappa_n, lo_n, hi_n = bootstrap_kappa_ci(y_true_n, y_pred_n, n_boot=2000, seed=42)
 
-    agree_g = sum(1 for a, b in zip(y_true_g, y_pred_g) if a == b) / len(y_true_g)
-    agree_n = sum(1 for a, b in zip(y_true_n, y_pred_n) if a == b) / len(y_true_n)
+    agree_g = _raw_agreement_pct(y_true_g, y_pred_g)
+    agree_n = _raw_agreement_pct(y_true_n, y_pred_n)
 
     print("=== 1. Headline Reliability vs. Human Consensus (Tables 4.1 - 4.4, N = 340) ===")
-    print(f"GenAI (Run 1):       raw = {agree_g * 100:6.2f}% | kappa = {kappa_g:.2f} (95% bootstrap CI [{lo_g:.2f}, {hi_g:.2f}])")
-    print(f"Legacy NLP baseline: raw = {agree_n * 100:6.2f}% | kappa = {kappa_n:.2f} (95% bootstrap CI [{lo_n:.2f}, {hi_n:.2f}])")
+    print(f"GenAI (Run 1):       raw = {agree_g:6.2f}% | kappa = {kappa_g:.2f} (95% bootstrap CI [{lo_g:.2f}, {hi_g:.2f}])")
+    print(f"Legacy NLP baseline: raw = {agree_n:6.2f}% | kappa = {kappa_n:.2f} (95% bootstrap CI [{lo_n:.2f}, {hi_n:.2f}])")
 
     mc = data["section_4_3_mcnemar_paired_counts"]
     chi2, p_mc, b, c = mcnemar_from_counts(mc["genai_correct_nlp_wrong"], mc["nlp_correct_genai_wrong"])
-    print(f"\n=== 2. Paired McNemar Test (Section 4.3) ===")
-    print(f"Discordant pairs: GenAI-only = {b}, NLP-only = {c} -> chi2 = {chi2:.2f}, p = {p_mc:.3f}")
+    print("\n=== 2. Paired McNemar & Exact Binomial Tests (Sections 3.6 & 4.3) ===")
+    print(f"Overall accuracy (McNemar):   GenAI-only = {b}, NLP-only = {c} -> chi2 = {round_half_up(chi2, 2):.2f}, p = {p_mc:.3f}")
+    p_binom = exact_paired_binomial_test(18, 0)
+    print(f"Damaged items paired sign:    NLP-missed-only = 18, GenAI-missed-only = 0 -> exact p = {p_binom:.2e}")
 
     _, p_fisher = fisher_missed_damage_test(genai_missed=0, genai_total=36, nlp_missed=18, nlp_total=36)
     ci_g_miss = clopper_pearson_ci(0, 36)
@@ -69,27 +134,27 @@ def main() -> None:
     ci_g_fa = clopper_pearson_ci(11, 304)
     ci_n_fa = clopper_pearson_ci(12, 304)
 
-    print(f"\n=== 3. Missed-Damage Errors & Exact Clopper-Pearson 95% CIs (Tables 4.6 & 4.9) ===")
-    print(f"GenAI missed damage:       0 / 36 ( 0.0%) | exact 95% CI [{ci_g_miss[0]*100:4.1f}%, {ci_g_miss[1]*100:4.1f}%]")
-    print(f"Legacy NLP missed damage: 18 / 36 (50.0%) | exact 95% CI [{ci_n_miss[0]*100:4.1f}%, {ci_n_miss[1]*100:4.1f}%]")
+    print("\n=== 3. Missed-Damage Errors & Exact Clopper-Pearson 95% CIs (Tables 4.6 & 4.9) ===")
+    print(f"GenAI missed damage:       0 / 36 ( 0.0%) | exact 95% CI [{ci_g_miss[0] * 100:4.1f}%, {ci_g_miss[1] * 100:4.1f}%]")
+    print(f"Legacy NLP missed damage: 18 / 36 (50.0%) | exact 95% CI [{ci_n_miss[0] * 100:4.1f}%, {ci_n_miss[1] * 100:4.1f}%]")
     print(f"Fisher's exact test (0/36 vs. 18/36): p = {p_fisher:.2e}")
-    print(f"GenAI false alarms:       11 / 304 ( 3.6%) | exact 95% CI [{ci_g_fa[0]*100:4.1f}%, {ci_g_fa[1]*100:4.1f}%]")
-    print(f"Legacy NLP false alarms:  12 / 304 ( 3.9%) | exact 95% CI [{ci_n_fa[0]*100:4.1f}%, {ci_n_fa[1]*100:4.1f}%]")
+    print(f"GenAI false alarms:       11 / 304 ( 3.6%) | exact 95% CI [{ci_g_fa[0] * 100:4.1f}%, {ci_g_fa[1] * 100:4.1f}%]")
+    print(f"Legacy NLP false alarms:  12 / 304 ( 3.9%) | exact 95% CI [{ci_n_fa[0] * 100:4.1f}%, {ci_n_fa[1] * 100:4.1f}%]")
 
     sm_g = screening_metrics_from_matrix(genai_mat)
     sm_n = screening_metrics_from_matrix(nlp_mat)
-    print(f"\n=== 4. HITL Inspection Screening Metrics (Table 4.10) ===")
-    print(f"Sensitivity (damaged flagged):   GenAI = {sm_g['sensitivity']*100:5.1f}% | NLP = {sm_n['sensitivity']*100:5.1f}%")
-    print(f"Specificity (resellable passed): GenAI = {sm_g['specificity']*100:5.1f}% | NLP = {sm_n['specificity']*100:5.1f}%")
-    print(f"Damaged in predicted Resellable: GenAI = {sm_g['damaged_share_in_pred_resellable']*100:5.1f}% | NLP = {sm_n['damaged_share_in_pred_resellable']*100:5.1f}%")
-    print(f"Share routed to human review:    GenAI = {sm_g['flagged_share']*100:5.1f}% | NLP = {sm_n['flagged_share']*100:5.1f}%")
-    print(f"True damaged among flagged:      GenAI = {sm_g['ppv_damaged_among_flagged']*100:5.1f}% | NLP = {sm_n['ppv_damaged_among_flagged']*100:5.1f}%")
+    print("\n=== 4. HITL Inspection Screening Metrics (Table 4.10) ===")
+    print(f"Sensitivity (damaged flagged):   GenAI = {sm_g['sensitivity'] * 100:5.1f}% | NLP = {sm_n['sensitivity'] * 100:5.1f}%")
+    print(f"Specificity (resellable passed): GenAI = {sm_g['specificity'] * 100:5.1f}% | NLP = {sm_n['specificity'] * 100:5.1f}%")
+    print(f"Damaged in predicted Resellable: GenAI = {sm_g['damaged_share_in_pred_resellable'] * 100:5.1f}% | NLP = {sm_n['damaged_share_in_pred_resellable'] * 100:5.1f}%")
+    print(f"Share routed to human review:    GenAI = {sm_g['flagged_share'] * 100:5.1f}% | NLP = {sm_n['flagged_share'] * 100:5.1f}%")
+    print(f"True damaged among flagged:      GenAI = {sm_g['ppv_damaged_among_flagged'] * 100:5.1f}% | NLP = {sm_n['ppv_damaged_among_flagged'] * 100:5.1f}%")
 
-    print(f"\n=== 5. Weighted Error Cost Across Cost Ratios r (Table 4.11) ===")
+    print("\n=== 5. Weighted Error Cost Across Cost Ratios r (Table 4.11) ===")
     for row in compute_weighted_error_costs():
         print(f"r = {row['r']:>2}: GenAI = {row['genai_weighted_cost']:>3} | NLP = {row['nlp_weighted_cost']:>3} -> lower: {row['lower_cost_method']}")
 
-    print(f"\n=== 6. PDV Avoidable Repeat-Return Cost Floor (Table 4.12, Optoro 26.5%) ===")
+    print("\n=== 6. PDV Avoidable Repeat-Return Cost Floor (Table 4.12, Optoro 26.5%) ===")
     for row in compute_pdv_sensitivity():
         print(
             f"Item ${row['item_value_usd']:>5.0f} (cycle ${row['cost_per_repeat_return_usd']:>5.2f}): "
@@ -101,17 +166,45 @@ def main() -> None:
     co2_g = illustrative_unnecessary_disposal_co2(8, 304)
     co2_n = illustrative_unnecessary_disposal_co2(12, 304)
     print(
-        f"\nIllustrative unnecessary-disposal rate (Resellable -> Severe): "
-        f"GenAI = {co2_g['false_severe_rate']*100:.1f}% ({co2_g['per_100_resellable_co2_kg']:.0f} kg CO2/100) | "
-        f"NLP = {co2_n['false_severe_rate']*100:.1f}% ({co2_n['per_100_resellable_co2_kg']:.0f} kg CO2/100)"
+        "\nIllustrative unnecessary-disposal rate (Resellable -> Severe): "
+        f"GenAI = {co2_g['false_severe_rate'] * 100:.1f}% ({co2_g['per_100_resellable_co2_kg']:.0f} kg CO2/100) | "
+        f"NLP = {co2_n['false_severe_rate'] * 100:.1f}% ({co2_n['per_100_resellable_co2_kg']:.0f} kg CO2/100)"
     )
 
-    print(f"\n=== 7. Appendix B Representative Reviews — Legacy NLP Baseline Behavior ===")
-    with sample_path.open("r", encoding="utf-8") as fh:
+    print("\n=== 7. Legacy NLP Keyword Sensitivity (Table 4.5) ===")
+    for row in data["table_4_5_keyword_sensitivity"]:
+        print(f"{row['variant']:<72} | raw = {row['raw_agreement_pct']:6.2f}% | kappa = {row['cohens_kappa']:.2f}")
+
+    print("\n=== 8. Department Breakdown & Satisfaction Summary (Tables 4.7 & 4.8) ===")
+    for row in data["table_4_7_department_breakdown"]:
+        g_pct = (row["genai_agree"] / row["n"]) * 100.0
+        n_pct = (row["nlp_agree"] / row["n"]) * 100.0
+        print(f"{row['department']:<10} (n={row['n']:>3}): GenAI {row['genai_agree']:>3}/{row['n']:<3} ({g_pct:5.1f}%) | NLP {row['nlp_agree']:>3}/{row['n']:<3} ({n_pct:5.1f}%)")
+    for row in data["table_4_8_customer_satisfaction"]:
+        print(f"{row['disposition']:<14} (n={row['n']:>3}): mean rating = {row['mean_star_rating']:.2f} | recommended = {row['recommended_pct']:4.1f}%")
+
+    print("\n=== 9. Appendix B Representative Reviews — Legacy NLP Baseline Behavior ===")
+    with SAMPLE_CSV.open("r", encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
             pred, term = classify_legacy_nlp(row["review_text"])
             match_note = f"matched '{term}'" if term else "no keyword match"
             print(f"{row['id']}: consensus={row['final_consensus']:<13} | legacy_nlp={pred:<13} ({match_note})")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Reproduce Chapter 4 empirical tables of Karimi (2026).")
+    parser.add_argument(
+        "--annotations",
+        type=Path,
+        default=DEFAULT_ANNOTATIONS_CSV,
+        help="Optional path to row-level 340-review annotation CSV.",
+    )
+    args = parser.parse_args()
+
+    if args.annotations.is_file():
+        _recompute_from_annotations(args.annotations)
+    else:
+        _verify_from_published_tables()
 
 
 if __name__ == "__main__":

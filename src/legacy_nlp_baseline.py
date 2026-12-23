@@ -13,7 +13,7 @@ Matches the exact specification in Appendix D of Karimi (2026):
 from __future__ import annotations
 
 import re
-from typing import Dict, Iterable, List, Sequence, Tuple
+from typing import Dict, Iterable, List, Optional, Tuple
 
 SEVERE_TERMS_ORIGINAL: Tuple[str, ...] = (
     "rip",
@@ -84,14 +84,38 @@ KEYWORD_VARIANTS: Dict[str, Dict[str, Tuple[str, ...]]] = {
     },
 }
 
+_CompiledRule = Tuple[str, Optional[re.Pattern[str]]]
 
-def _term_matches(text_lower: str, term: str) -> bool:
-    """Apply Appendix D whole-word vs. phrase/apostrophe substring rule."""
-    term_lower = term.lower().strip()
-    if " " in term_lower or "'" in term_lower:
-        return term_lower in text_lower
-    pattern = rf"\b{re.escape(term_lower)}\b"
-    return re.search(pattern, text_lower) is not None
+
+def _compile_terms(terms: Iterable[str]) -> Tuple[_CompiledRule, ...]:
+    """Pre-compile Appendix D matchers (substring for phrases/apostrophes, regex otherwise)."""
+    compiled: List[_CompiledRule] = []
+    for term in terms:
+        term_lower = term.lower().strip()
+        if " " in term_lower or "'" in term_lower:
+            compiled.append((term_lower, None))
+        else:
+            compiled.append((term_lower, re.compile(rf"\b{re.escape(term_lower)}\b")))
+    return tuple(compiled)
+
+
+_COMPILED_VARIANTS: Dict[str, Dict[str, Tuple[_CompiledRule, ...]]] = {
+    name: {
+        "severe": _compile_terms(spec["severe"]),
+        "minor": _compile_terms(spec["minor"]),
+    }
+    for name, spec in KEYWORD_VARIANTS.items()
+}
+
+
+def _match_first(text_lower: str, rules: Tuple[_CompiledRule, ...]) -> Optional[str]:
+    for term_lower, pattern in rules:
+        if pattern is None:
+            if term_lower in text_lower:
+                return term_lower
+        elif pattern.search(text_lower) is not None:
+            return term_lower
+    return None
 
 
 def classify_legacy_nlp(
@@ -103,19 +127,19 @@ def classify_legacy_nlp(
 
     Returns (predicted_category, matched_term_or_empty).
     """
-    if variant not in KEYWORD_VARIANTS:
+    if variant not in _COMPILED_VARIANTS:
         raise KeyError(f"Unknown keyword variant '{variant}'. Valid: {list(KEYWORD_VARIANTS)}")
 
-    spec = KEYWORD_VARIANTS[variant]
+    spec = _COMPILED_VARIANTS[variant]
     text_lower = (review_text or "").lower()
 
-    for term in spec["severe"]:
-        if _term_matches(text_lower, term):
-            return "Severe Damage", term
+    severe_hit = _match_first(text_lower, spec["severe"])
+    if severe_hit is not None:
+        return "Severe Damage", severe_hit
 
-    for term in spec["minor"]:
-        if _term_matches(text_lower, term):
-            return "Minor Damage", term
+    minor_hit = _match_first(text_lower, spec["minor"])
+    if minor_hit is not None:
+        return "Minor Damage", minor_hit
 
     return "Resellable", ""
 

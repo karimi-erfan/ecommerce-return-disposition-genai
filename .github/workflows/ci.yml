@@ -10,18 +10,25 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.11", "3.12"]
+        python-version: ["3.10", "3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install optional scientific stack
-        run: pip install numpy scipy
-      - name: Run unit test suite
-        run: python -m unittest discover -s tests -v
-      - name: Reproduce Chapter 4 tables and dry-run prompt check
+      - name: Lint code style with Ruff
         run: |
+          pip install "ruff>=0.6"
+          ruff check src scripts tests
+      - name: Verify pure-Python fallback mode (no NumPy/SciPy)
+        run: |
+          python -m unittest discover -s tests -v
           python scripts/reproduce_tables.py
+          python scripts/generate_figures.py --check
           python -m src.genai_classifier --dry-run
+      - name: Verify NumPy/SciPy scientific-stack parity
+        run: |
+          pip install -e ".[scientific]"
+          python -m unittest discover -s tests -v
+          python scripts/reproduce_tables.py
