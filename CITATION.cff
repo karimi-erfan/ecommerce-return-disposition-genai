@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: "Karimi"
     given-names: "Erfan"
+    orcid: "https://orcid.org/0009-0009-6802-087X"
     affiliation: "University of Rome Tor Vergata, School of Economics"
 date-released: "2026-10-27"
 version: "1.1.0"
@@ -24,6 +25,7 @@ preferred-citation:
   authors:
     - family-names: "Karimi"
       given-names: "Erfan"
+      orcid: "https://orcid.org/0009-0009-6802-087X"
   institution:
     name: "University of Rome Tor Vergata"
   department: "School of Economics"
