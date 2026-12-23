@@ -1,5 +1,6 @@
 # Predicting E-Commerce Return Disposition from Customer Reviews
 
+[![Replication & Statistical Tests](https://github.com/karimi-erfan/ecommerce-return-disposition-genai/actions/workflows/ci.yml/badge.svg)](https://github.com/karimi-erfan/ecommerce-return-disposition-genai/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![Replication Package](https://img.shields.io/badge/Status-MSc%20Thesis%20Replication-2ea44f.svg)](CITATION.cff)
