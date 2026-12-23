@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "thesis_title": "Predicting E-Commerce Return Disposition from Customer Reviews: A Comparative Evaluation of Generative AI, Human Annotation, and Legacy NLP",
+    "author": "Erfan Karimi",
+    "institution": "University of Rome \"Tor Vergata\", School of Economics",
+    "year": 2026,
+    "source_corpus": "Women's E-Commerce Clothing Reviews (Nicapotato, 2018, Kaggle)",
+    "corpus_total_rows": 23486,
+    "corpus_non_empty_reviews": 22641,
+    "calibration_sample_n": 20,
+    "main_evaluation_sample_n": 340,
+    "labels": ["Resellable", "Minor Damage", "Severe Damage"]
+  },
+  "table_4_1_agreement_summary": [
+    {"comparison": "Coder 1 vs. Coder 2 (independent)", "n": 340, "raw_agreement_pct": 94.41, "cohens_kappa": 0.69, "bootstrap_95_ci": [0.58, 0.79]},
+    {"comparison": "GenAI (Run 1) vs. Human consensus", "n": 340, "raw_agreement_pct": 95.29, "cohens_kappa": 0.79, "bootstrap_95_ci": [0.69, 0.88]},
+    {"comparison": "GenAI (Run 1) vs. Coder 1", "n": 340, "raw_agreement_pct": 92.06, "cohens_kappa": 0.62, "bootstrap_95_ci": null},
+    {"comparison": "GenAI (Run 1) vs. Coder 2", "n": 340, "raw_agreement_pct": 94.41, "cohens_kappa": 0.75, "bootstrap_95_ci": null},
+    {"comparison": "GenAI Run 1 vs. Run 2 (self-consistency)", "n": 340, "raw_agreement_pct": 97.35, "cohens_kappa": 0.89, "bootstrap_95_ci": null},
+    {"comparison": "Legacy NLP baseline vs. Human consensus", "n": 340, "raw_agreement_pct": 90.59, "cohens_kappa": 0.48, "bootstrap_95_ci": [0.32, 0.62]}
+  ],
+  "table_4_2_genai_confusion_matrix": {
+    "description": "Rows = Human consensus [Resellable (304), Minor Damage (15), Severe Damage (21)]; Cols = GenAI Run 1",
+    "matrix": [
+      [293, 3, 8],
+      [0, 12, 3],
+      [0, 2, 19]
+    ]
+  },
+  "table_4_4_nlp_confusion_matrix": {
+    "description": "Rows = Human consensus [Resellable (304), Minor Damage (15), Severe Damage (21)]; Cols = Legacy NLP baseline",
+    "matrix": [
+      [292, 0, 12],
+      [10, 3, 2],
+      [8, 0, 13]
+    ]
+  },
+  "section_4_3_mcnemar_paired_counts": {
+    "both_correct": 296,
+    "genai_correct_nlp_wrong": 28,
+    "nlp_correct_genai_wrong": 12,
+    "both_wrong": 4
+  },
+  "table_4_5_keyword_sensitivity": [
+    {"variant": "A. Original list (Appendix D)", "raw_agreement_pct": 90.59, "cohens_kappa": 0.48},
+    {"variant": "B. Remove tense-blind terms ('ruined', 'falling apart')", "raw_agreement_pct": 91.18, "cohens_kappa": 0.47},
+    {"variant": "C. Add plausible extra terms ('stained', 'worn', 'defective', 'damaged')", "raw_agreement_pct": 88.53, "cohens_kappa": 0.42},
+    {"variant": "D. Remove 'hole'/'holes' entirely", "raw_agreement_pct": 91.47, "cohens_kappa": 0.45},
+    {"variant": "E. Minimal list (rip/tear/hole; snag/pilling only)", "raw_agreement_pct": 90.59, "cohens_kappa": 0.40}
+  ],
+  "table_4_7_department_breakdown": [
+    {"department": "Tops", "n": 142, "resellable": 129, "minor": 4, "severe": 9, "genai_agree": 137, "nlp_agree": 131},
+    {"department": "Dresses", "n": 109, "resellable": 101, "minor": 6, "severe": 2, "genai_agree": 105, "nlp_agree": 99},
+    {"department": "Bottoms", "n": 49, "resellable": 38, "minor": 2, "severe": 9, "genai_agree": 45, "nlp_agree": 42},
+    {"department": "Intimate", "n": 25, "resellable": 24, "minor": 1, "severe": 0, "genai_agree": 23, "nlp_agree": 23},
+    {"department": "Jackets", "n": 11, "resellable": 9, "minor": 1, "severe": 1, "genai_agree": 10, "nlp_agree": 10},
+    {"department": "Trend", "n": 4, "resellable": 3, "minor": 1, "severe": 0, "genai_agree": 4, "nlp_agree": 3}
+  ],
+  "table_4_8_customer_satisfaction": [
+    {"disposition": "Resellable", "n": 304, "mean_star_rating": 2.65, "recommended_pct": 40.8},
+    {"disposition": "Minor Damage", "n": 15, "mean_star_rating": 1.80, "recommended_pct": 0.0},
+    {"disposition": "Severe Damage", "n": 21, "mean_star_rating": 1.38, "recommended_pct": 4.8}
+  ]
+}

@@ -1,0 +1,3 @@
+# Optional scientific packages (pure-Python deterministic fallbacks are also built in)
+numpy>=1.26
+scipy>=1.11

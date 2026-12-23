@@ -1,0 +1,27 @@
+name: Replication & Statistical Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install optional scientific stack
+        run: pip install numpy scipy
+      - name: Run unit test suite
+        run: python -m unittest discover -s tests -v
+      - name: Reproduce Chapter 4 tables and dry-run prompt check
+        run: |
+          python scripts/reproduce_tables.py
+          python -m src.genai_classifier --dry-run

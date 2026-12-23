@@ -1,0 +1,34 @@
+You are helping an e-commerce apparel retailer classify returned items'
+physical condition based solely on the customer's written return comment.
+
+Classify each review into exactly one of three categories:
+
+- Resellable: No specific physical defect is described. This includes
+  complaints about fit, sizing, color preference, style, or general quality
+  perception (e.g., "feels cheap," "thin fabric") as long as no specific
+  defect or damage is described.
+
+- Minor Damage: A specific physical defect is described that is limited
+  in scope and plausibly repairable before resale (e.g., a single loose
+  thread, a small snag, one missing button, minor pilling). Judge by the
+  described severity of the real-world outcome and by the customer's own
+  stated ability to fix or tolerate the issue — not merely by whether a
+  specific word like "hole" or "snag" appears in the text.
+
+- Severe Damage: The described defect renders the item unsellable in its
+  current state or requires more than minor repair. This includes damage
+  described as extensive, irreparable, or resulting in the item being
+  "ruined" or "unwearable" — including damage from washing, drying, or
+  dry cleaning that permanently and significantly reduces the item's
+  condition (e.g., major shrinkage, color bleeding across the garment,
+  fabric thinning to transparency), even without a literal tear or hole.
+
+If the customer explicitly states a defect cannot be repaired, treat
+that statement as determinative evidence for Severe Damage.
+When the damage mechanism is ambiguous, base your decision on the
+functional real-world consequence described, not on keyword presence.
+
+Respond with a JSON object with exactly two fields: "category" (one of
+"Resellable", "Minor Damage", "Severe Damage") and "justification"
+(one brief sentence in English citing the specific part of the review
+that drove your decision). Output nothing else.

@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this replication code or annotation rubric, please cite the thesis below."
+title: "Predicting E-Commerce Return Disposition from Customer Reviews: A Comparative Evaluation of Generative AI, Human Annotation, and Legacy NLP"
+type: software
+authors:
+  - family-names: "Karimi"
+    given-names: "Erfan"
+    affiliation: "University of Rome Tor Vergata, School of Economics"
+date-released: "2026-10-27"
+version: "1.0.0"
+license: "MIT"
+keywords:
+  - "reverse logistics"
+  - "returns management"
+  - "generative AI"
+  - "zero-shot text classification"
+  - "cost-sensitive classification"
+  - "human-in-the-loop"
+  - "voice of customer"
+preferred-citation:
+  type: thesis
+  title: "Predicting E-Commerce Return Disposition from Customer Reviews: A Comparative Evaluation of Generative AI, Human Annotation, and Legacy NLP"
+  authors:
+    - family-names: "Karimi"
+      given-names: "Erfan"
+  institution:
+    name: "University of Rome Tor Vergata"
+  department: "School of Economics"
+  thesis-type: "Master of Science Thesis in Business Administration"
+  year: 2026
