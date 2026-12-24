@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import json
 import subprocess
 import sys
@@ -271,6 +272,99 @@ class TestThesisReplication(unittest.TestCase):
                     exec(compile(src, f"<notebook:{cell.get('id', 'cell')}>", "exec"), ns)
         finally:
             os.chdir(old_cwd)
+
+    def test_annotations_340_row_level_replication(self) -> None:
+        annotations_path = REPO_ROOT / "data" / "annotations_340.csv"
+        self.assertTrue(annotations_path.is_file(), "data/annotations_340.csv missing")
+
+        with annotations_path.open("r", encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+            fieldnames = list(rows[0].keys()) if rows else []
+
+        self.assertEqual(len(rows), 340)
+        self.assertNotIn("review_text", fieldnames)
+        self.assertEqual([r["review_id"] for r in rows], [f"R{i:03d}" for i in range(1, 341)])
+        self.assertEqual(len({int(r["kaggle_row_index"]) for r in rows}), 340)
+
+        labels = ("Resellable", "Minor Damage", "Severe Damage")
+        label_cols = ("coder_1", "coder_2", "final_consensus", "genai_run1", "genai_run2", "legacy_nlp")
+        for col in label_cols:
+            self.assertTrue(all(r[col] in labels for r in rows), f"Invalid label in {col}")
+
+        c1 = [r["coder_1"] for r in rows]
+        c2 = [r["coder_2"] for r in rows]
+        cons = [r["final_consensus"] for r in rows]
+        g1 = [r["genai_run1"] for r in rows]
+        g2 = [r["genai_run2"] for r in rows]
+        nlp = [r["legacy_nlp"] for r in rows]
+
+        def raw_pct(a: list[str], b: list[str]) -> float:
+            return round(sum(1 for x, y in zip(a, b) if x == y) / len(a) * 100.0, 2)
+
+        pairs = [
+            (c1, c2),
+            (cons, g1),
+            (c1, g1),
+            (c2, g1),
+            (g1, g2),
+            (cons, nlp),
+        ]
+        summary = self.tables["table_4_1_agreement_summary"]
+        self.assertEqual(len(summary), len(pairs))
+        for expected, (a, b) in zip(summary, pairs):
+            self.assertEqual(raw_pct(a, b), expected["raw_agreement_pct"], expected["comparison"])
+            self.assertEqual(round(cohens_kappa(a, b), 2), expected["cohens_kappa"], expected["comparison"])
+
+        def conf_mat(y_true: list[str], y_pred: list[str]) -> list[list[int]]:
+            idx = {lbl: i for i, lbl in enumerate(labels)}
+            mat = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+            for t, p in zip(y_true, y_pred):
+                mat[idx[t]][idx[p]] += 1
+            return mat
+
+        self.assertEqual(conf_mat(cons, g1), self.genai_matrix)
+        self.assertEqual(conf_mat(cons, nlp), self.nlp_matrix)
+
+        mc = self.tables["section_4_3_mcnemar_paired_counts"]
+        cg = [g == h for g, h in zip(g1, cons)]
+        cn = [n == h for n, h in zip(nlp, cons)]
+        self.assertEqual(sum(1 for x, y in zip(cg, cn) if x and y), mc["both_correct"])
+        self.assertEqual(sum(1 for x, y in zip(cg, cn) if x and not y), mc["genai_correct_nlp_wrong"])
+        self.assertEqual(sum(1 for x, y in zip(cg, cn) if not x and y), mc["nlp_correct_genai_wrong"])
+        self.assertEqual(sum(1 for x, y in zip(cg, cn) if not x and not y), mc["both_wrong"])
+
+        for expected in self.tables["table_4_7_department_breakdown"]:
+            sub = [r for r in rows if r["department"] == expected["department"]]
+            self.assertEqual(len(sub), expected["n"])
+            self.assertEqual(sum(1 for r in sub if r["final_consensus"] == "Resellable"), expected["resellable"])
+            self.assertEqual(sum(1 for r in sub if r["final_consensus"] == "Minor Damage"), expected["minor"])
+            self.assertEqual(sum(1 for r in sub if r["final_consensus"] == "Severe Damage"), expected["severe"])
+            self.assertEqual(sum(1 for r in sub if r["genai_run1"] == r["final_consensus"]), expected["genai_agree"])
+            self.assertEqual(sum(1 for r in sub if r["legacy_nlp"] == r["final_consensus"]), expected["nlp_agree"])
+
+        for expected in self.tables["table_4_8_customer_satisfaction"]:
+            sub = [r for r in rows if r["final_consensus"] == expected["disposition"]]
+            self.assertEqual(len(sub), expected["n"])
+            mean_rating = round(sum(int(r["rating"]) for r in sub) / len(sub), 2)
+            rec_pct = round(sum(int(r["recommended_ind"]) for r in sub) / len(sub) * 100.0, 1)
+            self.assertEqual(mean_rating, expected["mean_star_rating"])
+            self.assertEqual(rec_pct, expected["recommended_pct"])
+
+        by_id = {r["review_id"]: r for r in rows}
+        with (REPO_ROOT / "data" / "appendix_b_sample.csv").open("r", encoding="utf-8") as fh:
+            for brow in csv.DictReader(fh):
+                arow = by_id[brow["id"]]
+                self.assertEqual(arow["coder_1"], brow["coder_1"])
+                self.assertEqual(arow["coder_2"], brow["coder_2"])
+                self.assertEqual(arow["final_consensus"], brow["final_consensus"])
+
+        proc = subprocess.run(
+            [sys.executable, str(REPO_ROOT / "scripts" / "reproduce_tables.py")],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, msg=proc.stderr or proc.stdout)
 
     def test_zenodo_metadata_valid(self) -> None:
         zenodo_path = REPO_ROOT / ".zenodo.json"

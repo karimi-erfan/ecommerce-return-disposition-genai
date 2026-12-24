@@ -4,7 +4,7 @@
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/karimi-erfan/ecommerce-return-disposition-genai/blob/main/notebooks/01_thesis_replication_walkthrough.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
-[![Release](https://img.shields.io/badge/Version-v1.2.0-2ea44f.svg)](CITATION.cff)
+[![Release](https://img.shields.io/badge/Version-v1.3.0-2ea44f.svg)](CITATION.cff)
 
 Companion replication code, verbatim system prompt, legacy NLP baseline, and statistical evaluation routines for the Master of Science thesis:
 
@@ -79,6 +79,7 @@ ecommerce-return-disposition-genai/
 ├── docs/
 │   └── annotation_guideline.md      # 3-stage blind coding protocol + HITL & Digital Andon tables
 ├── data/
+│   ├── annotations_340.csv          # Row-level 340-review codings, Kaggle indices & labels (no raw text)
 │   ├── appendix_b_sample.csv        # Appendix B representative reviews & resolved disagreements
 │   └── verified_thesis_tables.json  # Published Chapter 4 confusion matrices & contingency counts
 ├── figures/
@@ -115,8 +116,10 @@ pip install -e ".[scientific]"
 # 2. Run the automated verification suite (pure Python or scientific stack)
 python3 -m unittest discover -s tests -v
 
-# 3. Reproduce all Chapter 4 tables (pass --annotations path/to/annotations_340.csv if available)
+# 3. Reproduce all Chapter 4 tables row-by-row from data/annotations_340.csv
 python3 scripts/reproduce_tables.py
+# Optional: join raw Kaggle review text locally to re-run Legacy NLP variants A-E
+python3 scripts/reproduce_tables.py --kaggle-csv "/path/to/Womens Clothing E-Commerce Reviews.csv"
 
 # 4. Regenerate or verify deterministic SVG charts
 python3 scripts/generate_figures.py --check
@@ -145,6 +148,7 @@ python3 -m src.genai_classifier \
 ## 5. Scope Boundaries and Data Provenance
 
 - The 23,486-review source dataset is hosted on Kaggle ([Nicapotato, 2018](https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews)) and is not redistributed in full here.
+- `data/annotations_340.csv` stores the 340 main-sample Kaggle row indices, department and rating metadata, independent blind human labels (`coder_1`, `coder_2`), consensus benchmark (`final_consensus`), both stateless zero-shot LLM runs (`genai_run1`, `genai_run2`), and the Appendix D baseline predictions (`legacy_nlp`). No raw Kaggle review text is redistributed in this file.
 - `data/appendix_b_sample.csv` contains the representative subset published in Appendix B of the thesis. `data/verified_thesis_tables.json` holds the exact Chapter 4 confusion matrices, McNemar counts, keyword sensitivity results, department breakdowns, and satisfaction summaries.
 - Observing 0/36 missed damages gives an exact 95% Clopper–Pearson upper bound of 9.7%. Operational use therefore requires phased Human-in-the-Loop auditing ([`docs/annotation_guideline.md`](docs/annotation_guideline.md)) rather than unmonitored automation.
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "return-disposition-genai"
-version = "1.2.0"
+version = "1.3.0"
 description = "Replication package for Karimi (2026) MSc thesis on zero-shot GenAI for e-commerce return disposition."
 readme = "README.md"
 license = { file = "LICENSE" }

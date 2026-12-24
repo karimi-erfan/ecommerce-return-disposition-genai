@@ -3,9 +3,9 @@
   "upload_type": "software",
   "access_right": "open",
   "license": "mit",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "publication_date": "2026-12-24",
-  "description": "Companion replication package, verbatim zero-shot system prompt (Appendix A), rule-based legacy NLP baseline (Appendix D, variants A-E), non-parametric statistical evaluation suite (Cohen's kappa with bootstrap CIs, McNemar, Fisher's exact, exact paired binomial, Clopper-Pearson CIs), Predictive Disposition Value (PDV) cost-floor model, deterministic SVG figures, and interactive Google Colab walkthrough for the MSc thesis: Karimi, E. (2026), University of Rome 'Tor Vergata', School of Economics.",
+  "description": "Companion replication package, row-level 340-review annotation dataset (Kaggle row indices, blind human labels, consensus, two LLM runs, and legacy NLP predictions — zero raw Kaggle text redistributed), verbatim zero-shot system prompt (Appendix A), rule-based legacy NLP baseline (Appendix D, variants A-E), non-parametric statistical evaluation suite (Cohen's kappa with bootstrap CIs, McNemar, Fisher's exact, exact paired binomial, Clopper-Pearson CIs), Predictive Disposition Value (PDV) cost-floor model, deterministic SVG figures, and interactive Google Colab walkthrough for the MSc thesis: Karimi, E. (2026), University of Rome 'Tor Vergata', School of Economics.",
   "creators": [
     {
       "name": "Karimi, Erfan",

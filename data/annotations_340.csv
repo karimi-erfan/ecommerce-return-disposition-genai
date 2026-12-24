@@ -1,0 +1,341 @@
+review_id,kaggle_row_index,department,rating,recommended_ind,coder_1,coder_2,final_consensus,genai_run1,genai_run2,legacy_nlp
+R001,10143,Tops,3,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R002,17524,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R003,13348,Bottoms,1,0,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage
+R004,10186,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R005,13536,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Severe Damage
+R006,2793,Bottoms,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R007,22420,Tops,1,0,Resellable,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage
+R008,4485,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R009,22830,Dresses,3,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R010,16806,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R011,12815,Trend,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R012,2716,Bottoms,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Severe Damage
+R013,15546,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R014,2885,Tops,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Severe Damage
+R015,9017,Tops,3,0,Resellable,Minor Damage,Minor Damage,Severe Damage,Severe Damage,Resellable
+R016,2224,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R017,20287,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R018,5070,Dresses,3,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R019,18181,Intimate,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R020,4630,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R021,8779,Intimate,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R022,19309,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R023,19338,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R024,10880,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R025,1139,Bottoms,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R026,871,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Severe Damage
+R027,8820,Tops,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R028,1828,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R029,9838,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R030,10249,Bottoms,3,0,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage
+R031,9564,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R032,6941,Intimate,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R033,11805,Dresses,3,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R034,21046,Dresses,3,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R035,19541,Bottoms,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R036,22940,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R037,10441,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R038,10659,Dresses,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R039,4123,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R040,475,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R041,10920,Dresses,4,0,Minor Damage,Minor Damage,Minor Damage,Minor Damage,Minor Damage,Minor Damage
+R042,12831,Bottoms,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R043,13031,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R044,19084,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R045,20368,Tops,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R046,22265,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R047,23100,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R048,5779,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R049,11472,Tops,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R050,8672,Intimate,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R051,14885,Tops,3,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R052,9375,Tops,3,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R053,10460,Bottoms,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R054,18728,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R055,9088,Bottoms,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R056,2000,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R057,16838,Jackets,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R058,13122,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R059,15125,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R060,6390,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R061,948,Intimate,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R062,19714,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R063,14535,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R064,15992,Bottoms,1,0,Minor Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Resellable
+R065,22776,Dresses,3,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R066,23348,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R067,161,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R068,15827,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R069,6004,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R070,10467,Jackets,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R071,22446,Intimate,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Severe Damage
+R072,18518,Intimate,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R073,12936,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R074,2511,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R075,4107,Intimate,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R076,12348,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R077,5896,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R078,18506,Dresses,1,0,Resellable,Resellable,Resellable,Minor Damage,Minor Damage,Resellable
+R079,6205,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R080,17573,Bottoms,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R081,1339,Bottoms,1,0,Minor Damage,Minor Damage,Minor Damage,Severe Damage,Resellable,Resellable
+R082,4229,Bottoms,1,0,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Minor Damage,Severe Damage
+R083,2249,Tops,1,0,Severe Damage,Minor Damage,Severe Damage,Minor Damage,Minor Damage,Severe Damage
+R084,1121,Intimate,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R085,21116,Tops,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R086,18476,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R087,7653,Dresses,2,0,Minor Damage,Minor Damage,Minor Damage,Minor Damage,Minor Damage,Resellable
+R088,11709,Dresses,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R089,14304,Tops,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R090,2541,Tops,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R091,8859,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R092,23255,Bottoms,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R093,11825,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R094,2384,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R095,671,Bottoms,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R096,9200,Tops,2,0,Resellable,Minor Damage,Minor Damage,Minor Damage,Minor Damage,Severe Damage
+R097,13793,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R098,5999,Tops,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R099,2264,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R100,4732,Intimate,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R101,11366,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R102,2091,Tops,1,0,Resellable,Resellable,Resellable,Severe Damage,Severe Damage,Resellable
+R103,22621,Dresses,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R104,10076,Dresses,1,0,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage
+R105,19517,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R106,1495,Tops,3,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R107,15294,Bottoms,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R108,5146,Bottoms,1,0,Minor Damage,Minor Damage,Minor Damage,Minor Damage,Minor Damage,Minor Damage
+R109,4900,Tops,3,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R110,1043,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R111,17521,Bottoms,1,0,Severe Damage,Minor Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage
+R112,8277,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R113,7891,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R114,18468,Tops,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R115,2491,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R116,6853,Intimate,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R117,13518,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R118,15990,Bottoms,1,0,Minor Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Resellable
+R119,7449,Intimate,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R120,18514,Dresses,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R121,9686,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R122,20981,Dresses,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R123,4101,Tops,4,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R124,13775,Dresses,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R125,6697,Tops,1,0,Resellable,Resellable,Resellable,Minor Damage,Severe Damage,Resellable
+R126,15942,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R127,17838,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R128,10732,Bottoms,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R129,19583,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Severe Damage,Resellable
+R130,9812,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R131,901,Bottoms,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R132,11490,Tops,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R133,3528,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R134,16854,Dresses,3,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R135,15817,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R136,12846,Jackets,2,0,Severe Damage,Minor Damage,Severe Damage,Minor Damage,Minor Damage,Severe Damage
+R137,11310,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R138,19737,Intimate,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R139,13050,Bottoms,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R140,2744,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R141,16727,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R142,10275,Tops,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R143,5234,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R144,17239,Dresses,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R145,20182,Tops,1,0,Resellable,Resellable,Resellable,Severe Damage,Severe Damage,Resellable
+R146,853,Dresses,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R147,20876,Dresses,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R148,880,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R149,1739,Bottoms,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R150,11088,Intimate,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R151,14734,Dresses,2,0,Minor Damage,Severe Damage,Minor Damage,Minor Damage,Minor Damage,Severe Damage
+R152,6758,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R153,12338,Dresses,3,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R154,3000,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R155,11808,Dresses,1,0,Severe Damage,Minor Damage,Minor Damage,Minor Damage,Minor Damage,Resellable
+R156,1159,Intimate,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R157,9194,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R158,13537,Bottoms,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R159,9417,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R160,9756,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R161,19796,Tops,1,0,Severe Damage,Minor Damage,Severe Damage,Severe Damage,Minor Damage,Resellable
+R162,10886,Dresses,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R163,20351,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R164,3108,Intimate,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R165,7105,Bottoms,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Severe Damage
+R166,23406,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R167,10706,Tops,4,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R168,12512,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R169,14116,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R170,7956,Dresses,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R171,17876,Tops,2,0,Resellable,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Resellable
+R172,3746,Dresses,3,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R173,16778,Tops,3,0,Minor Damage,Minor Damage,Minor Damage,Minor Damage,Minor Damage,Resellable
+R174,8847,Dresses,3,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R175,16658,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R176,4892,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R177,7688,Bottoms,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R178,2503,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R179,19542,Intimate,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R180,10506,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R181,14323,Tops,3,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R182,698,Tops,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R183,9112,Dresses,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R184,12946,Intimate,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R185,13209,Dresses,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R186,2872,Tops,1,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R187,11342,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R188,11104,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R189,14996,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R190,1616,Bottoms,2,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R191,11765,Dresses,2,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R192,12923,Dresses,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R193,23020,Trend,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R194,6691,Dresses,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R195,23334,Dresses,3,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R196,14642,Jackets,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R197,1503,Dresses,3,0,Resellable,Resellable,Resellable,Minor Damage,Minor Damage,Resellable
+R198,11720,Dresses,3,1,Resellable,Resellable,Resellable,Resellable,Resellable,Severe Damage
+R199,773,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R200,1819,Bottoms,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R201,18828,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R202,4815,Tops,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R203,18494,Dresses,1,0,Resellable,Resellable,Resellable,Severe Damage,Severe Damage,Resellable
+R204,2852,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R205,9549,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R206,12842,Bottoms,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R207,11134,Dresses,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R208,20989,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R209,15545,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R210,4990,Dresses,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R211,14537,Tops,3,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R212,15422,Tops,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R213,6293,Dresses,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R214,20909,Tops,1,0,Severe Damage,Minor Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage
+R215,14700,Dresses,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R216,9933,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R217,22975,Bottoms,1,0,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage
+R218,7348,Bottoms,2,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R219,7285,Tops,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R220,20775,Dresses,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R221,11867,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R222,9745,Bottoms,1,0,Resellable,Resellable,Resellable,Severe Damage,Severe Damage,Resellable
+R223,18320,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R224,780,Dresses,2,0,Resellable,Resellable,Resellable,Severe Damage,Resellable,Resellable
+R225,19764,Tops,3,1,Resellable,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Resellable
+R226,22774,Tops,2,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R227,11610,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R228,22170,Intimate,1,0,Minor Damage,Minor Damage,Minor Damage,Severe Damage,Resellable,Resellable
+R229,4226,Dresses,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Severe Damage
+R230,14191,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R231,6467,Intimate,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R232,1736,Dresses,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R233,21115,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R234,21965,Dresses,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R235,12054,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R236,21054,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R237,19844,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R238,3804,Intimate,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R239,11675,Dresses,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R240,18346,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R241,2128,Tops,1,0,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Resellable
+R242,6643,Trend,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R243,7618,Tops,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R244,1889,Tops,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R245,9038,Tops,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R246,1376,Tops,1,0,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage
+R247,10500,Intimate,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R248,8960,Tops,2,0,Minor Damage,Minor Damage,Minor Damage,Minor Damage,Minor Damage,Minor Damage
+R249,11021,Bottoms,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R250,16065,Bottoms,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R251,1072,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R252,22200,Tops,2,0,Severe Damage,Minor Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage
+R253,2684,Bottoms,1,0,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Resellable
+R254,7941,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R255,10960,Bottoms,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R256,9111,Jackets,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R257,8749,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R258,20619,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R259,9224,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R260,18240,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R261,19121,Jackets,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R262,7775,Jackets,1,0,Minor Damage,Minor Damage,Minor Damage,Minor Damage,Minor Damage,Resellable
+R263,7254,Intimate,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R264,7758,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R265,18826,Tops,3,1,Resellable,Resellable,Resellable,Resellable,Resellable,Severe Damage
+R266,351,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R267,2592,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R268,5019,Dresses,2,0,Minor Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Resellable
+R269,4668,Tops,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R270,16004,Bottoms,1,0,Minor Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage,Severe Damage
+R271,1316,Tops,2,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R272,8440,Bottoms,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R273,6466,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R274,4272,Dresses,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R275,22401,Dresses,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R276,2112,Dresses,1,0,Severe Damage,Minor Damage,Minor Damage,Minor Damage,Minor Damage,Resellable
+R277,20563,Bottoms,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R278,20226,Dresses,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R279,19664,Bottoms,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R280,2593,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R281,3382,Tops,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R282,12908,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R283,14720,Bottoms,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R284,5376,Jackets,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R285,16995,Jackets,1,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R286,18797,Trend,2,0,Minor Damage,Minor Damage,Minor Damage,Minor Damage,Resellable,Resellable
+R287,835,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R288,16428,Tops,1,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R289,13520,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Severe Damage
+R290,22305,Tops,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R291,22417,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R292,18351,Dresses,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R293,18480,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R294,1628,Bottoms,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R295,3089,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R296,18028,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R297,1409,Tops,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R298,14725,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R299,18426,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R300,15222,Tops,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R301,1891,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R302,19682,Bottoms,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R303,12658,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R304,7699,Bottoms,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R305,5854,Bottoms,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R306,350,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R307,7920,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R308,19859,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R309,22467,Jackets,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R310,17741,Dresses,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R311,1847,Dresses,3,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R312,22964,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R313,18415,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R314,10327,Bottoms,2,0,Resellable,Resellable,Resellable,Severe Damage,Severe Damage,Severe Damage
+R315,22310,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R316,22222,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R317,2613,Tops,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R318,9556,Dresses,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R319,19231,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R320,11588,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R321,15448,Jackets,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R322,6202,Tops,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R323,6649,Dresses,1,0,Resellable,Minor Damage,Minor Damage,Minor Damage,Minor Damage,Resellable
+R324,3238,Intimate,2,0,Resellable,Resellable,Resellable,Severe Damage,Severe Damage,Resellable
+R325,13568,Dresses,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R326,3942,Bottoms,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R327,14819,Tops,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R328,17629,Tops,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R329,5653,Tops,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R330,9187,Tops,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R331,5312,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R332,22857,Tops,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R333,15476,Dresses,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R334,14834,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R335,15515,Intimate,4,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R336,11690,Dresses,3,0,Resellable,Resellable,Resellable,Resellable,Resellable,Severe Damage
+R337,6330,Bottoms,1,0,Resellable,Resellable,Resellable,Severe Damage,Resellable,Resellable
+R338,9757,Dresses,1,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R339,8296,Tops,2,0,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
+R340,18034,Bottoms,5,1,Resellable,Resellable,Resellable,Resellable,Resellable,Resellable
