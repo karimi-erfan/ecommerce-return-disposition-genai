@@ -54,7 +54,7 @@ def parse_classifier_json(raw_content: str) -> Dict[str, str]:
 def classify_single_review(
     review_text: str,
     api_key: str,
-    model: str = "openai/gpt-4o-mini",
+    model: str = "openai/gpt-6-luna",
     base_url: str = "https://openrouter.ai/api/v1/chat/completions",
     reasoning_effort: Optional[str] = None,
     system_prompt: Optional[str] = None,
@@ -124,7 +124,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--model",
-        default=os.environ.get("DISPOSITION_MODEL", "openai/gpt-4o-mini"),
+        default=os.environ.get("DISPOSITION_MODEL", "openai/gpt-6-luna"),
     )
     parser.add_argument(
         "--base-url",

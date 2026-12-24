@@ -220,10 +220,18 @@ class TestThesisReplication(unittest.TestCase):
 
         nb_path = REPO_ROOT / "notebooks" / "01_thesis_replication_walkthrough.ipynb"
         self.assertTrue(nb_path.is_file(), "Colab notebook missing")
-        nb = json.loads(nb_path.read_text(encoding="utf-8"))
+        raw_text = nb_path.read_text(encoding="utf-8")
+        self.assertNotIn("/home/", raw_text, "Local filesystem path leaked into notebook")
+        nb = json.loads(raw_text)
         self.assertEqual(nb.get("nbformat"), 4)
         code_cells = [c for c in nb.get("cells", []) if c.get("cell_type") == "code"]
         self.assertGreaterEqual(len(code_cells), 6)
+        has_embedded_svg = any(
+            "image/svg+xml" in out.get("data", {})
+            for cell in code_cells
+            for out in cell.get("outputs", [])
+        )
+        self.assertTrue(has_embedded_svg, "Notebook missing embedded image/svg+xml outputs")
 
         old_cwd = Path.cwd()
         os.chdir(REPO_ROOT)

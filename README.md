@@ -21,7 +21,7 @@ Reverse-logistics studies usually model product return disposition from structur
   1. 20 calibration reviews coded independently and discussed in full to fix two tie-breaking rules (`functional outcome over keyword presence` and `customer statement of irreparability determinative`). These 20 cases are excluded from Chapter 4 metrics.
   2. 340 main-sample reviews coded independently by two raters **blind to star ratings and recommendation indicators** into `Resellable`, `Minor Damage`, or `Severe Damage`.
   3. 19 disagreements resolved via the two calibration rules to form the consensus benchmark.
-- **Stateless Zero-Shot LLM vs. Legacy NLP:** Each of the 340 reviews was classified in an isolated, zero-history API call (680 requests across Run 1 and Run 2; total API cost $0.06) using [`prompts/system_prompt.txt`](prompts/system_prompt.txt). The benchmark baseline uses the exact same defect vocabulary with word-boundary regular expressions ([`src/legacy_nlp_baseline.py`](src/legacy_nlp_baseline.py)).
+- **Stateless Zero-Shot LLM vs. Legacy NLP:** Each of the 340 reviews was classified in an isolated, zero-history API call using **OpenAI GPT-6 Luna** (`openai/gpt-6-luna`, `high` reasoning effort, accessed 7 October 2026; 680 requests across Run 1 and Run 2, total API cost $0.06) and [`prompts/system_prompt.txt`](prompts/system_prompt.txt). The benchmark baseline uses the exact same defect vocabulary with word-boundary regular expressions ([`src/legacy_nlp_baseline.py`](src/legacy_nlp_baseline.py)).
 
 ```mermaid
 flowchart LR
@@ -128,13 +128,14 @@ python3 -m src.genai_classifier --dry-run
 python3 scripts/verify_kaggle_corpus.py --kaggle-csv "/path/to/Womens Clothing E-Commerce Reviews.csv"
 ```
 
-To classify reviews across two independent stateless runs via OpenRouter or OpenAI:
+To classify reviews across two independent stateless runs via OpenRouter or OpenAI (any compatible model ID works; `openai/gpt-6-luna` with `--reasoning-effort high` matches the thesis setup):
 
 ```bash
 export OPENROUTER_API_KEY="your_key_here"
 python3 -m src.genai_classifier \
   --csv data/appendix_b_sample.csv \
-  --model openai/gpt-4o-mini \
+  --model openai/gpt-6-luna \
+  --reasoning-effort high \
   --runs 2 \
   --output results/sample_predictions.jsonl
 ```
