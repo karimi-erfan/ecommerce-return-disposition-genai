@@ -14,14 +14,14 @@ Companion replication code, verbatim system prompt, legacy NLP baseline, and sta
 
 ## 1. Research Question and Design
 
-Reverse-logistics studies usually model product return disposition from structured reason codes after warehouse arrival. Voice-of-Customer (VoC) text mining focuses on sentiment and churn instead. This thesis tests whether a general-purpose large language model used zero-shot (no task-specific fine-tuning) can predict the physical disposition of returned apparel directly from free-text reviews at human-level reliability. It also compares the model's error asymmetry with a rule-based keyword baseline weighted by repeat-return processing costs.
+Reverse-logistics studies usually model product return disposition from structured reason codes after warehouse arrival. Voice-of-Customer (VoC) text mining focuses on sentiment and churn instead. This thesis tests whether a general-purpose large language model used zero-shot (no fine-tuning) can predict returned apparel condition directly from free-text reviews. It checks whether reliability matches human coders and compares error asymmetry against a keyword baseline weighted by repeat-return costs.
 
 - **Source Corpus:** *Women's E-Commerce Clothing Reviews* ([Nicapotato, 2018](https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews); 23,486 rows, 22,641 non-empty reviews). Physical-condition language appears in 10.6% of all reviews (~17% among low-rated or non-recommended items), so the annotation set was oversampled toward negative reviews.
 - **Three-Stage Blind Human Protocol (360 reviews):**
   1. 20 calibration reviews coded independently and discussed in full to fix two tie-breaking rules (`functional outcome over keyword presence` and `customer statement of irreparability determinative`). These 20 cases are excluded from Chapter 4 metrics.
   2. 340 main-sample reviews coded independently by two raters **blind to star ratings and recommendation indicators** into `Resellable`, `Minor Damage`, or `Severe Damage`.
   3. 19 disagreements resolved via the two calibration rules to form the consensus benchmark.
-- **Stateless Zero-Shot LLM vs. Legacy NLP:** Each of the 340 reviews was classified in an isolated, zero-history API call using **OpenAI GPT-6 Luna** (`openai/gpt-6-luna`, `high` reasoning effort, accessed 7 October 2026; 680 requests across Run 1 and Run 2, total API cost $0.06) and [`prompts/system_prompt.txt`](prompts/system_prompt.txt). The benchmark baseline uses the exact same defect vocabulary with word-boundary regular expressions ([`src/legacy_nlp_baseline.py`](src/legacy_nlp_baseline.py)).
+- **Stateless Zero-Shot LLM vs. Legacy NLP:** Each of the 340 reviews was sent in an isolated, zero-history API call using **OpenAI GPT-6 Luna** (`openai/gpt-6-luna`, `high` reasoning effort, 7 October 2026). Two independent runs totaled 680 requests and cost $0.06 using [`prompts/system_prompt.txt`](prompts/system_prompt.txt). The benchmark baseline uses the same defect vocabulary with word-boundary regex rules ([`src/legacy_nlp_baseline.py`](src/legacy_nlp_baseline.py)).
 
 ```mermaid
 flowchart LR
@@ -51,7 +51,7 @@ flowchart LR
 | Zero-Shot GenAI Run 1 vs. Run 2 (self-consistency) | 340 | 97.35% | **0.89** | — |
 | **Legacy Keyword NLP vs. Human Consensus** | 340 | 90.59% | **0.48** | `[0.32, 0.62]` |
 
-Continuity-corrected McNemar testing gives χ² = 5.63, p = 0.018 (28 reviews solved by GenAI only vs. 12 by Legacy NLP only). Across five keyword-list variants (Table 4.5), Legacy NLP stayed between κ = 0.40 and κ = 0.48. Because the GenAI and human inter-rater bootstrap intervals overlap (`[0.69, 0.88]` vs. `[0.58, 0.79]`), zero-shot LLM reliability is **comparable to** human inter-rater agreement rather than demonstrably higher.
+Continuity-corrected McNemar testing gives χ² = 5.63, p = 0.018 (28 solved by GenAI only vs. 12 by Legacy NLP only). Across five keyword-list variants (Table 4.5), Legacy NLP stayed between κ = 0.40 and κ = 0.48. Because the bootstrap intervals overlap (`[0.69, 0.88]` vs. `[0.58, 0.79]`), zero-shot LLM reliability is **comparable to** human coders rather than demonstrably higher.
 
 ### 2.2 Error Asymmetry, Exact Intervals, and Cost Floor (Tables 4.6, 4.9, 4.10 & 4.12)
 
@@ -66,7 +66,7 @@ Continuity-corrected McNemar testing gives χ² = 5.63, p = 0.018 (28 reviews so
 | Screening Sensitivity *(damaged routed to staff)* | 100.0% (36/36) | 50.0% (18/36) | Specificity: 96.4% vs. 96.1% |
 | **Avoidable Repeat-Return Cost Floor** *($50 item, 26.5% Optoro)* | **$0.00** | **$238.50** ($13.25/item) | **≥ $662.50** per 100 damaged items |
 
-All 16 GenAI disagreements were errors of caution (11 resellable items routed to inspection) or neighboring-tier damage swaps (5 minor/severe swaps that still trigger inspection). By contrast, 18 of the 32 Legacy NLP errors sent genuinely damaged garments back to sellable stock due to context, tense, and modality blindness.
+All 16 GenAI disagreements erred toward caution. Eleven resellable items went to inspection, and five neighboring-tier swaps still triggered review. By contrast, 18 of 32 Legacy NLP errors sent damaged garments back to sellable stock due to context, tense, and modality blindness.
 
 ---
 
@@ -128,7 +128,7 @@ python3 -m src.genai_classifier --dry-run
 python3 scripts/verify_kaggle_corpus.py --kaggle-csv "/path/to/Womens Clothing E-Commerce Reviews.csv"
 ```
 
-To classify reviews across two independent stateless runs via OpenRouter or OpenAI (any compatible model ID works; `openai/gpt-6-luna` with `--reasoning-effort high` matches the thesis setup):
+To run two stateless passes via OpenRouter or OpenAI, set an API key and pass any compatible model ID. Using `openai/gpt-6-luna` with `--reasoning-effort high` matches the thesis setup:
 
 ```bash
 export OPENROUTER_API_KEY="your_key_here"

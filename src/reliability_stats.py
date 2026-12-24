@@ -150,7 +150,7 @@ def mcnemar_from_counts(b: int, c: int) -> Tuple[float, float, int, int]:
         raise ValueError("Discordant counts must be non-negative.")
     if b + c == 0:
         return 0.0, 1.0, b, c
-    chi2 = (abs(b - c) - 1) ** 2 / (b + c)
+    chi2 = (max(0, abs(b - c) - 1) ** 2) / (b + c)
     # For df=1, P(Chi2 >= x) = erfc(sqrt(x / 2))
     p_value = math.erfc(math.sqrt(chi2 / 2.0))
     return chi2, p_value, b, c
@@ -206,12 +206,32 @@ def bootstrap_pdv_cost_gap(
 
     if _np is not None:
         rng = _np.random.default_rng(seed)
-        ids_arr = _np.array(review_ids)
-        for _ in range(n_boot):
-            sample = rng.choice(ids_arr, size=n, replace=True)
-            diffs.append(missed_damage_cost(sample, method_b) - missed_damage_cost(sample, method_a))
-        arr = _np.array(diffs)
-        return float(arr.mean()), float(_np.percentile(arr, 2.5)), float(_np.percentile(arr, 97.5))
+        item_diff = _np.array(
+            [
+                (
+                    (
+                        1
+                        if human[int(i)] != "Resellable" and method_b[int(i)] == "Resellable"
+                        else 0
+                    )
+                    - (
+                        1
+                        if human[int(i)] != "Resellable" and method_a[int(i)] == "Resellable"
+                        else 0
+                    )
+                )
+                * floor_cost
+                for i in review_ids
+            ],
+            dtype=_np.float64,
+        )
+        idx = rng.integers(0, n, size=(n_boot, n))
+        diffs_arr = item_diff[idx].sum(axis=1)
+        return (
+            float(diffs_arr.mean()),
+            float(_np.percentile(diffs_arr, 2.5)),
+            float(_np.percentile(diffs_arr, 97.5)),
+        )
 
     py_rng = random.Random(seed)
     for _ in range(n_boot):

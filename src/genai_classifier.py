@@ -51,6 +51,30 @@ def parse_classifier_json(raw_content: str) -> Dict[str, str]:
     return {"category": category, "justification": justification.strip()}
 
 
+def _build_request_payload(
+    review_text: str,
+    model: str,
+    system_prompt: str,
+    base_url: str,
+    reasoning_effort: Optional[str] = None,
+) -> Dict[str, object]:
+    """Build chat-completions payload compatible with both OpenRouter and OpenAI APIs."""
+    payload: Dict[str, object] = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": review_text.strip()},
+        ],
+        "response_format": {"type": "json_object"},
+    }
+    if reasoning_effort and reasoning_effort.lower() != "none":
+        if "openrouter.ai" in base_url.lower():
+            payload["reasoning"] = {"effort": reasoning_effort}
+        else:
+            payload["reasoning_effort"] = reasoning_effort
+    return payload
+
+
 def classify_single_review(
     review_text: str,
     api_key: str,
@@ -68,16 +92,13 @@ def classify_single_review(
     Retries transient HTTP 429 / 5xx and network errors with exponential backoff.
     """
     prompt = system_prompt or load_system_prompt()
-    payload: Dict[str, object] = {
-        "model": model,
-        "messages": [
-            {"role": "system", "content": prompt},
-            {"role": "user", "content": review_text.strip()},
-        ],
-        "response_format": {"type": "json_object"},
-    }
-    if reasoning_effort and reasoning_effort.lower() != "none":
-        payload["reasoning_effort"] = reasoning_effort
+    payload = _build_request_payload(
+        review_text=review_text,
+        model=model,
+        system_prompt=prompt,
+        base_url=base_url,
+        reasoning_effort=reasoning_effort,
+    )
 
     encoded = json.dumps(payload).encode("utf-8")
     last_exc: Optional[Exception] = None

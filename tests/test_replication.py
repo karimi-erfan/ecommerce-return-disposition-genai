@@ -8,7 +8,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from src.genai_classifier import load_system_prompt, parse_classifier_json
+from src.genai_classifier import _build_request_payload, load_system_prompt, parse_classifier_json
 from src.legacy_nlp_baseline import KEYWORD_VARIANTS, classify_legacy_nlp
 from src.pdv_model import (
     compute_pdv_sensitivity,
@@ -75,6 +75,9 @@ class TestThesisReplication(unittest.TestCase):
         self.assertEqual((b, c), (28, 12))
         self.assertEqual(round_half_up(chi2, 2), 5.63)
         self.assertAlmostEqual(round(p_val, 3), 0.018)
+
+        # Tie edge case: b == c must yield chi2 = 0.0, p = 1.0
+        self.assertEqual(mcnemar_from_counts(5, 5), (0.0, 1.0, 5, 5))
 
         # Section 3.6 exact paired binomial check on the 36 damaged reviews (18 vs 0)
         p_binom = exact_paired_binomial_test(18, 0)
@@ -146,9 +149,13 @@ class TestThesisReplication(unittest.TestCase):
         mean_gap, lo_gap, hi_gap = bootstrap_pdv_cost_gap(
             ids, human, genai, nlp, floor_cost=13.25, n_boot=2000, seed=42
         )
+        mean_gap_repeat, lo_gap_repeat, hi_gap_repeat = bootstrap_pdv_cost_gap(
+            ids, human, genai, nlp, floor_cost=13.25, n_boot=2000, seed=42
+        )
         self.assertAlmostEqual(mean_gap, 238.50, delta=5.0)
         self.assertGreater(lo_gap, 120.0)
         self.assertLess(hi_gap, 360.0)
+        self.assertEqual((mean_gap, lo_gap, hi_gap), (mean_gap_repeat, lo_gap_repeat, hi_gap_repeat))
 
     def test_legacy_nlp_variants_and_failure_modes(self) -> None:
         self.assertEqual(
@@ -203,6 +210,27 @@ class TestThesisReplication(unittest.TestCase):
             parse_classifier_json('{"category": "Unknown", "justification": "Invalid label."}')
         with self.assertRaises(ValueError):
             parse_classifier_json('{"category": "Resellable", "justification": "   "}')
+
+        # OpenRouter vs. OpenAI reasoning parameter compatibility
+        or_payload = _build_request_payload(
+            review_text="Small snag on sleeve.",
+            model="openai/gpt-6-luna",
+            system_prompt=prompt,
+            base_url="https://openrouter.ai/api/v1/chat/completions",
+            reasoning_effort="high",
+        )
+        self.assertEqual(or_payload["reasoning"], {"effort": "high"})
+        self.assertNotIn("reasoning_effort", or_payload)
+
+        oa_payload = _build_request_payload(
+            review_text="Small snag on sleeve.",
+            model="gpt-6-luna",
+            system_prompt=prompt,
+            base_url="https://api.openai.com/v1/chat/completions",
+            reasoning_effort="high",
+        )
+        self.assertEqual(oa_payload["reasoning_effort"], "high")
+        self.assertNotIn("reasoning", oa_payload)
 
     def test_svg_figures_match_generator(self) -> None:
         proc = subprocess.run(

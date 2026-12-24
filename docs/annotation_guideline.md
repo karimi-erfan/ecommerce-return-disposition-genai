@@ -8,13 +8,13 @@ This document reproduces the three-class physical disposition rubric, the two po
 
 ## 1. Three-Stage Human Annotation Protocol (Section 3.3)
 
-The evaluation sample comprises **360 reviews** drawn from the public *Women's E-Commerce Clothing Reviews* corpus (Nicapotato, 2018; 23,486 total rows, 22,641 non-empty text reviews), oversampled toward 1–2 star and non-recommended reviews because physical-condition vocabulary appears in only 10.6% of the full corpus (~17% among negative reviews):
+The evaluation sample holds **360 reviews** from *Women's E-Commerce Clothing Reviews* (Nicapotato, 2018; 23,486 rows, 22,641 non-empty). Physical-condition terms appear in only 10.6% of all reviews (~17% among negative ones), so sampling oversampled 1–2 star and non-recommended items:
 
-1. **Stage 1 — Calibration Round (`n = 20`, excluded from Chapter 4 metrics):** Two coders independently labeled 20 reviews and discussed all 20 cases to surface implicit interpretive assumptions before main coding began.
-2. **Stage 2 — Blind Independent Coding (`n = 340`):** Both coders independently classified all 340 main-sample reviews into `Resellable`, `Minor Damage`, or `Severe Damage`, **blind to customer star ratings and recommendation indicators** (preventing circularity in the Section 4.6 customer-satisfaction analysis). Pre-discussion inter-rater agreement reached **94.41%** (**Cohen's κ = 0.69**, 95% bootstrap CI `[0.58, 0.79]`).
-3. **Stage 3 — Rule-Based Disagreement Resolution (`19` cases):** The 19 disagreements were resolved using two explicit calibration decision rules:
-   - **Rule 1 (Functional Outcome Precedence):** Functional real-world consequence takes precedence over the literal presence of a defect word (e.g., decorative *"pointelle 'holes'"* or neckline *"keyhole"* = `Resellable`; garment unwearable after one wash without a mechanical tear = `Severe Damage`).
-   - **Rule 2 (Determinative Irreparability):** If the customer states as fact that a defect cannot be repaired (e.g., *"small hole in the middle of the sleeve... can't fix it"*), classify as `Severe Damage`.
+1. **Stage 1: Calibration Round (`n = 20`, excluded from Chapter 4 metrics).** Two coders labeled 20 reviews independently. They then discussed every case to surface implicit assumptions before main coding.
+2. **Stage 2: Blind Independent Coding (`n = 340`).** Both coders labeled all 340 reviews into `Resellable`, `Minor Damage`, or `Severe Damage`. They worked blind to star ratings and recommendation flags to prevent circularity in Section 4.6. Pre-discussion agreement reached **94.41%** (**Cohen's κ = 0.69**, 95% bootstrap CI `[0.58, 0.79]`).
+3. **Stage 3: Rule-Based Resolution (`19` cases).** Disagreements were settled using two calibration rules:
+   - **Rule 1 (Functional Outcome Precedence):** Real-world functional impact beats literal defect keywords. Decorative *"pointelle 'holes'"* or a *"keyhole"* neckline counts as `Resellable`. An unwearable garment after one wash counts as `Severe Damage`, even with no tear.
+   - **Rule 2 (Determinative Irreparability):** When a customer states that a defect cannot be fixed (e.g., *"small hole in the middle of the sleeve... can't fix it"*), label it `Severe Damage`.
 
 The exact verbatim rubric supplied to both human coders and the zero-shot LLM classifier is stored in [`../prompts/system_prompt.txt`](../prompts/system_prompt.txt).
 

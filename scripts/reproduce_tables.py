@@ -121,25 +121,56 @@ def _verify_from_published_tables() -> None:
     print(f"GenAI (Run 1):       raw = {agree_g:6.2f}% | kappa = {kappa_g:.2f} (95% bootstrap CI [{lo_g:.2f}, {hi_g:.2f}])")
     print(f"Legacy NLP baseline: raw = {agree_n:6.2f}% | kappa = {kappa_n:.2f} (95% bootstrap CI [{lo_n:.2f}, {hi_n:.2f}])")
 
+    total_resellable = sum(genai_mat[0])
+    total_damaged = sum(genai_mat[1]) + sum(genai_mat[2])
+    genai_missed = genai_mat[1][0] + genai_mat[2][0]
+    nlp_missed = nlp_mat[1][0] + nlp_mat[2][0]
+    genai_fa = genai_mat[0][1] + genai_mat[0][2]
+    nlp_fa = nlp_mat[0][1] + nlp_mat[0][2]
+    genai_false_severe = genai_mat[0][2]
+    nlp_false_severe = nlp_mat[0][2]
+
     mc = data["section_4_3_mcnemar_paired_counts"]
     chi2, p_mc, b, c = mcnemar_from_counts(mc["genai_correct_nlp_wrong"], mc["nlp_correct_genai_wrong"])
     print("\n=== 2. Paired McNemar & Exact Binomial Tests (Sections 3.6 & 4.3) ===")
     print(f"Overall accuracy (McNemar):   GenAI-only = {b}, NLP-only = {c} -> chi2 = {round_half_up(chi2, 2):.2f}, p = {p_mc:.3f}")
-    p_binom = exact_paired_binomial_test(18, 0)
-    print(f"Damaged items paired sign:    NLP-missed-only = 18, GenAI-missed-only = 0 -> exact p = {p_binom:.2e}")
+    nlp_missed_only = max(0, nlp_missed - genai_missed)
+    genai_missed_only = max(0, genai_missed - nlp_missed)
+    p_binom = exact_paired_binomial_test(nlp_missed_only, genai_missed_only)
+    print(
+        f"Damaged items paired sign:    NLP-missed-only = {nlp_missed_only}, "
+        f"GenAI-missed-only = {genai_missed_only} -> exact p = {p_binom:.2e}"
+    )
 
-    _, p_fisher = fisher_missed_damage_test(genai_missed=0, genai_total=36, nlp_missed=18, nlp_total=36)
-    ci_g_miss = clopper_pearson_ci(0, 36)
-    ci_n_miss = clopper_pearson_ci(18, 36)
-    ci_g_fa = clopper_pearson_ci(11, 304)
-    ci_n_fa = clopper_pearson_ci(12, 304)
+    _, p_fisher = fisher_missed_damage_test(
+        genai_missed=genai_missed,
+        genai_total=total_damaged,
+        nlp_missed=nlp_missed,
+        nlp_total=total_damaged,
+    )
+    ci_g_miss = clopper_pearson_ci(genai_missed, total_damaged)
+    ci_n_miss = clopper_pearson_ci(nlp_missed, total_damaged)
+    ci_g_fa = clopper_pearson_ci(genai_fa, total_resellable)
+    ci_n_fa = clopper_pearson_ci(nlp_fa, total_resellable)
 
     print("\n=== 3. Missed-Damage Errors & Exact Clopper-Pearson 95% CIs (Tables 4.6 & 4.9) ===")
-    print(f"GenAI missed damage:       0 / 36 ( 0.0%) | exact 95% CI [{ci_g_miss[0] * 100:4.1f}%, {ci_g_miss[1] * 100:4.1f}%]")
-    print(f"Legacy NLP missed damage: 18 / 36 (50.0%) | exact 95% CI [{ci_n_miss[0] * 100:4.1f}%, {ci_n_miss[1] * 100:4.1f}%]")
-    print(f"Fisher's exact test (0/36 vs. 18/36): p = {p_fisher:.2e}")
-    print(f"GenAI false alarms:       11 / 304 ( 3.6%) | exact 95% CI [{ci_g_fa[0] * 100:4.1f}%, {ci_g_fa[1] * 100:4.1f}%]")
-    print(f"Legacy NLP false alarms:  12 / 304 ( 3.9%) | exact 95% CI [{ci_n_fa[0] * 100:4.1f}%, {ci_n_fa[1] * 100:4.1f}%]")
+    print(
+        f"GenAI missed damage:      {genai_missed:>2} / {total_damaged} ({genai_missed / total_damaged * 100:4.1f}%) "
+        f"| exact 95% CI [{ci_g_miss[0] * 100:4.1f}%, {ci_g_miss[1] * 100:4.1f}%]"
+    )
+    print(
+        f"Legacy NLP missed damage: {nlp_missed:>2} / {total_damaged} ({nlp_missed / total_damaged * 100:4.1f}%) "
+        f"| exact 95% CI [{ci_n_miss[0] * 100:4.1f}%, {ci_n_miss[1] * 100:4.1f}%]"
+    )
+    print(f"Fisher's exact test ({genai_missed}/{total_damaged} vs. {nlp_missed}/{total_damaged}): p = {p_fisher:.2e}")
+    print(
+        f"GenAI false alarms:       {genai_fa:>2} / {total_resellable} ({genai_fa / total_resellable * 100:4.1f}%) "
+        f"| exact 95% CI [{ci_g_fa[0] * 100:4.1f}%, {ci_g_fa[1] * 100:4.1f}%]"
+    )
+    print(
+        f"Legacy NLP false alarms:  {nlp_fa:>2} / {total_resellable} ({nlp_fa / total_resellable * 100:4.1f}%) "
+        f"| exact 95% CI [{ci_n_fa[0] * 100:4.1f}%, {ci_n_fa[1] * 100:4.1f}%]"
+    )
 
     sm_g = screening_metrics_from_matrix(genai_mat)
     sm_n = screening_metrics_from_matrix(nlp_mat)
@@ -151,20 +182,29 @@ def _verify_from_published_tables() -> None:
     print(f"True damaged among flagged:      GenAI = {sm_g['ppv_damaged_among_flagged'] * 100:5.1f}% | NLP = {sm_n['ppv_damaged_among_flagged'] * 100:5.1f}%")
 
     print("\n=== 5. Weighted Error Cost Across Cost Ratios r (Table 4.11) ===")
-    for row in compute_weighted_error_costs():
+    for row in compute_weighted_error_costs(
+        genai_false_alarms=genai_fa,
+        genai_missed_damages=genai_missed,
+        nlp_false_alarms=nlp_fa,
+        nlp_missed_damages=nlp_missed,
+    ):
         print(f"r = {row['r']:>2}: GenAI = {row['genai_weighted_cost']:>3} | NLP = {row['nlp_weighted_cost']:>3} -> lower: {row['lower_cost_method']}")
 
     print("\n=== 6. PDV Avoidable Repeat-Return Cost Floor (Table 4.12, Optoro 26.5%) ===")
-    for row in compute_pdv_sensitivity():
+    for row in compute_pdv_sensitivity(
+        nlp_missed_count=nlp_missed,
+        genai_missed_count=genai_missed,
+        total_damaged=total_damaged,
+    ):
         print(
             f"Item ${row['item_value_usd']:>5.0f} (cycle ${row['cost_per_repeat_return_usd']:>5.2f}): "
-            f"NLP sample (18 missed) = ${row['nlp_sample_cost_usd']:>6.2f} | "
+            f"NLP sample ({nlp_missed} missed) = ${row['nlp_sample_cost_usd']:>6.2f} | "
             f"NLP per 100 damaged = ${row['nlp_per_100_damaged_usd']:>7.2f} | "
             f"GenAI = ${row['genai_sample_cost_usd']:.2f}"
         )
 
-    co2_g = illustrative_unnecessary_disposal_co2(8, 304)
-    co2_n = illustrative_unnecessary_disposal_co2(12, 304)
+    co2_g = illustrative_unnecessary_disposal_co2(genai_false_severe, total_resellable)
+    co2_n = illustrative_unnecessary_disposal_co2(nlp_false_severe, total_resellable)
     print(
         "\nIllustrative unnecessary-disposal rate (Resellable -> Severe): "
         f"GenAI = {co2_g['false_severe_rate'] * 100:.1f}% ({co2_g['per_100_resellable_co2_kg']:.0f} kg CO2/100) | "
