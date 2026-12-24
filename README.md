@@ -1,9 +1,10 @@
 # Predicting E-Commerce Return Disposition from Customer Reviews
 
 [![Replication & Statistical Tests](https://github.com/karimi-erfan/ecommerce-return-disposition-genai/actions/workflows/ci.yml/badge.svg)](https://github.com/karimi-erfan/ecommerce-return-disposition-genai/actions/workflows/ci.yml)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/karimi-erfan/ecommerce-return-disposition-genai/blob/main/notebooks/01_thesis_replication_walkthrough.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
-[![Release](https://img.shields.io/badge/Version-v1.1.0-2ea44f.svg)](CITATION.cff)
+[![Release](https://img.shields.io/badge/Version-v1.2.0-2ea44f.svg)](CITATION.cff)
 
 Companion replication code, verbatim system prompt, legacy NLP baseline, and statistical evaluation routines for the Master of Science thesis:
 
@@ -88,12 +89,16 @@ ecommerce-return-disposition-genai/
 │   ├── legacy_nlp_baseline.py       # Pre-compiled Appendix D baseline + Table 4.5 variants A–E
 │   ├── pdv_model.py                 # PDV cost floor, half-up rounding & cost-ratio sensitivity
 │   └── genai_classifier.py          # Stateless retry-enabled CLI (--runs 2, --output JSONL)
+├── notebooks/
+│   └── 01_thesis_replication_walkthrough.ipynb  # Interactive Google Colab / Jupyter walkthrough
 ├── scripts/
 │   ├── reproduce_tables.py          # Recomputes Chapter 4 tables (supports --annotations CSV)
-│   └── generate_figures.py          # Builds & verifies SVG charts (--check for CI drift gate)
+│   ├── generate_figures.py          # Builds & verifies SVG charts (--check for CI drift gate)
+│   └── verify_kaggle_corpus.py      # Verifies external Kaggle CSV counts & baseline prevalence
 ├── tests/
-│   └── test_replication.py          # Automated verification suite (tables, NLP variants, SVGs)
+│   └── test_replication.py          # Automated verification suite (tables, NLP variants, SVGs, notebook)
 ├── pyproject.toml                   # Packaging metadata, optional [scientific] extras, Ruff config
+├── .zenodo.json                     # Zenodo archive metadata (ORCID-linked for DOI minting)
 └── CITATION.cff                     # Machine-readable citation metadata
 ```
 
@@ -101,7 +106,7 @@ ecommerce-return-disposition-genai/
 
 ## 4. Quickstart & Verification
 
-The package runs on Python 3.10+ with zero mandatory third-party dependencies (standard-library fallbacks match NumPy/SciPy outputs).
+The package runs on Python 3.10+ with zero mandatory third-party dependencies (standard-library fallbacks match NumPy/SciPy outputs). You can also run every table, test, and baseline demo directly in your browser using the [interactive Google Colab notebook](https://colab.research.google.com/github/karimi-erfan/ecommerce-return-disposition-genai/blob/main/notebooks/01_thesis_replication_walkthrough.ipynb).
 
 ```bash
 # 1. Optional editable install with NumPy/SciPy
@@ -118,6 +123,9 @@ python3 scripts/generate_figures.py --check
 
 # 5. Validate the stateless zero-shot prompt CLI (no API key needed)
 python3 -m src.genai_classifier --dry-run
+
+# 6. Optional: verify the external Kaggle CSV locally (never committed to Git)
+python3 scripts/verify_kaggle_corpus.py --kaggle-csv "/path/to/Womens Clothing E-Commerce Reviews.csv"
 ```
 
 To classify reviews across two independent stateless runs via OpenRouter or OpenAI:

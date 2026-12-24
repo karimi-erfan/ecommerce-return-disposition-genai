@@ -213,6 +213,37 @@ class TestThesisReplication(unittest.TestCase):
         )
         self.assertEqual(proc.returncode, 0, msg=proc.stderr or proc.stdout)
 
+    def test_colab_notebook_executes_cleanly(self) -> None:
+        import io
+        import os
+        from contextlib import redirect_stdout
+
+        nb_path = REPO_ROOT / "notebooks" / "01_thesis_replication_walkthrough.ipynb"
+        self.assertTrue(nb_path.is_file(), "Colab notebook missing")
+        nb = json.loads(nb_path.read_text(encoding="utf-8"))
+        self.assertEqual(nb.get("nbformat"), 4)
+        code_cells = [c for c in nb.get("cells", []) if c.get("cell_type") == "code"]
+        self.assertGreaterEqual(len(code_cells), 6)
+
+        old_cwd = Path.cwd()
+        os.chdir(REPO_ROOT)
+        ns: dict[str, object] = {}
+        try:
+            for cell in code_cells:
+                src = "".join(cell["source"])
+                with redirect_stdout(io.StringIO()):
+                    exec(compile(src, f"<notebook:{cell.get('id', 'cell')}>", "exec"), ns)
+        finally:
+            os.chdir(old_cwd)
+
+    def test_zenodo_metadata_valid(self) -> None:
+        zenodo_path = REPO_ROOT / ".zenodo.json"
+        self.assertTrue(zenodo_path.is_file(), ".zenodo.json missing")
+        data = json.loads(zenodo_path.read_text(encoding="utf-8"))
+        self.assertEqual(data.get("upload_type"), "software")
+        self.assertEqual(data.get("license"), "mit")
+        self.assertEqual(data["creators"][0]["orcid"], "0009-0009-6802-087X")
+
 
 if __name__ == "__main__":
     unittest.main()

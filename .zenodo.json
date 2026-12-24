@@ -1,0 +1,39 @@
+{
+  "title": "Predicting E-Commerce Return Disposition from Customer Reviews: A Comparative Evaluation of Generative AI, Human Annotation, and Legacy NLP (Replication Package)",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "mit",
+  "version": "1.2.0",
+  "publication_date": "2026-12-24",
+  "description": "Companion replication package, verbatim zero-shot system prompt (Appendix A), rule-based legacy NLP baseline (Appendix D, variants A-E), non-parametric statistical evaluation suite (Cohen's kappa with bootstrap CIs, McNemar, Fisher's exact, exact paired binomial, Clopper-Pearson CIs), Predictive Disposition Value (PDV) cost-floor model, deterministic SVG figures, and interactive Google Colab walkthrough for the MSc thesis: Karimi, E. (2026), University of Rome 'Tor Vergata', School of Economics.",
+  "creators": [
+    {
+      "name": "Karimi, Erfan",
+      "affiliation": "University of Rome Tor Vergata, School of Economics",
+      "orcid": "0009-0009-6802-087X"
+    }
+  ],
+  "keywords": [
+    "reverse logistics",
+    "returns management",
+    "generative AI",
+    "zero-shot text classification",
+    "cost-sensitive classification",
+    "human-in-the-loop",
+    "voice of customer",
+    "replication package"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/karimi-erfan/ecommerce-return-disposition-genai",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}
