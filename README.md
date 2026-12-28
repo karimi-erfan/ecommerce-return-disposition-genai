@@ -19,14 +19,14 @@ Reverse-logistics studies usually model product return disposition from structur
 - **Source Corpus:** *Women's E-Commerce Clothing Reviews* ([Nicapotato, 2018](https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews); 23,486 rows, 22,641 non-empty reviews). Physical-condition language appears in 10.6% of all reviews (~17% among low-rated or non-recommended items), so the annotation set was oversampled toward negative reviews.
 - **Three-Stage Blind Human Protocol (360 reviews):**
   1. 20 calibration reviews coded independently and discussed in full to fix two tie-breaking rules (`functional outcome over keyword presence` and `customer statement of irreparability determinative`). These 20 cases are excluded from Chapter 4 metrics.
-  2. 340 main-sample reviews coded independently by two raters **blind to star ratings and recommendation indicators** into `Resellable`, `Minor Damage`, or `Severe Damage`.
+  2. 340 main-sample reviews coded independently by two human coders **blind to star ratings and recommendation indicators** into `Resellable`, `Minor Damage`, or `Severe Damage`.
   3. 19 disagreements resolved via the two calibration rules to form the consensus benchmark.
 - **Stateless Zero-Shot LLM vs. Legacy NLP:** Each of the 340 reviews was sent in an isolated, zero-history API call using **OpenAI GPT-6 Luna** (`openai/gpt-6-luna`, `high` reasoning effort, 7 October 2026). Two independent runs totaled 680 requests and cost $0.06 using [`prompts/system_prompt.txt`](prompts/system_prompt.txt). The benchmark baseline uses the same defect vocabulary with word-boundary regex rules ([`src/legacy_nlp_baseline.py`](src/legacy_nlp_baseline.py)).
 
 ```mermaid
 flowchart LR
     A["Kaggle Corpus<br/>23,486 Apparel Reviews"] --> B["Calibration Round<br/>20 Reviews → 2 Rules"]
-    B --> C["Blind Coding<br/>340 Reviews × 2 Raters"]
+    B --> C["Blind Coding<br/>340 Reviews × 2 Human Coders"]
     C --> D["Human Consensus<br/>κ = 0.69 (pre-discussion)"]
     C --> E["Stateless Zero-Shot LLM<br/>Run 1 & Run 2 ($0.06)"]
     C --> F["Legacy Keyword NLP<br/>Variants A–E (Appendix D)"]

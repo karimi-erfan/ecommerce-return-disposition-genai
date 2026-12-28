@@ -38,5 +38,5 @@ The exact verbatim rubric supplied to both human coders and the zero-shot LLM cl
 | Phase | Operational Setup | Decision Authority | Gate Condition to Advance |
 | :--- | :--- | :--- | :--- |
 | **1. Shadow Mode** | LLM classifies incoming return text in background; staff inspect all items as usual and log both labels | Returns staff | Agreement with staff reaches human inter-rater baseline and missed-damage rate stays within firm threshold |
-| **2. Assisted Routing** | Fast-track `Resellable` with random sample audit; route `Minor` / `Severe` flags to staff inspection | Staff assisted by LLM triage | Sample audits confirm stable missed-damage rate; staff overrides logged without penalty |
+| **2. Assisted Routing** | Fast-track `Resellable` with random sample audit; route `Minor` / `Severe` flags to staff inspection | Staff assisted by LLM screening | Sample audits confirm stable missed-damage rate; staff overrides logged without penalty |
 | **3. Steady State + Digital Andon** | Assisted routing plus aggregate SKU/supplier damage-rate spike alerts to purchasing & quality teams | Named returns manager | Ongoing audit of 5 KPIs and scheduled re-validation on a fixed benchmark set after any model update |
