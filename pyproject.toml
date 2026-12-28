@@ -10,7 +10,7 @@ readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 authors = [
-  { name = "Erfan Karimi", email = "erfank13777@gmail.com" },
+  { name = "Erfan Karimi", email = "erfan.karimi.research@gmail.com" },
 ]
 keywords = [
   "generative-ai",
