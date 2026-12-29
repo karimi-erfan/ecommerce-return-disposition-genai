@@ -10,6 +10,8 @@ Companion replication code, verbatim system prompt, legacy NLP baseline, and sta
 
 > **Karimi, E. (2026).** *Predicting E-Commerce Return Disposition from Customer Reviews: A Comparative Evaluation of Generative AI, Human Annotation, and Legacy NLP*. MSc Thesis in Business Administration, School of Economics, University of Rome "Tor Vergata" (Supervisor: Prof. Corrado Cerruti).
 
+[Full MSc thesis (108 pages)](docs/Erfan-Karimi-MSc-Thesis.pdf)
+
 ---
 
 ## 1. Research Question and Design
